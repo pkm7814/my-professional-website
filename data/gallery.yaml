@@ -1,117 +1,312 @@
 academic_heading: Academic Journey
 academic:
-  - name: IIT Roorkee
-    date: 2021 – 2026
-    event: Ph.D., Geotechnical Engineering
-    cover: /gallery-photos/iit-roorkee-03.jpg
+- name: IIT Roorkee
+  date: 2021 – 2026
+  event: Ph.D., Geotechnical Engineering
+  cover: /gallery-photos/iit-roorkee-03.jpg
+  hidden: false
+  sub_albums:
+  - name: Convocation 2026
+    date: '2026'
+    event: ''
+    description: ''
+    cover: ''
     hidden: false
     photos:
-      - image: /gallery-photos/iit-roorkee-03.jpg
-        caption: Receiving the Ph.D. degree at the IIT Roorkee Convocation
-      - image: /gallery-photos/iit-roorkee-01.jpg
-        caption: IIT Roorkee Convocation (दीक्षांत समारोह)
-      - image: /gallery-photos/iit-roorkee-02.jpg
-        caption: IIT Roorkee Convocation
-  - name: IIT Mandi
-    date: 2026 – present
-    event: Senior Project Scientist (Postdoctoral)
+    - image: /gallery-photos/iit-roorkee-03.jpg
+      caption: Receiving the Ph.D. degree at the IIT Roorkee Convocation
+    - image: /gallery-photos/iit-roorkee-01.jpg
+      caption: IIT Roorkee Convocation (दीक्षांत समारोह)
+    - image: /gallery-photos/iit-roorkee-02.jpg
+      caption: IIT Roorkee Convocation
+  - name: Sub-album 2
+    date: ''
+    event: ''
+    description: ''
+    cover: ''
     hidden: false
+    photos: []
+  - name: Sub-album 3
+    date: ''
+    event: ''
+    description: ''
+    cover: ''
+    hidden: false
+    photos: []
+  - name: Sub-album 4
+    date: ''
+    event: ''
+    description: ''
+    cover: ''
+    hidden: false
+    photos: []
+- name: IIT Mandi
+  date: 2026 – present
+  event: Senior Project Scientist (Postdoctoral)
+  hidden: false
+  sub_albums:
+  - name: Sub-album 1
+    date: 2026 – present
+    event: ''
+    description: ''
+    cover: ''
+    hidden: false
+    photos: []
+  - name: Sub-album 2
+    date: ''
+    event: ''
+    description: ''
+    cover: ''
+    hidden: false
+    photos: []
+  - name: Sub-album 3
+    date: ''
+    event: ''
+    description: ''
+    cover: ''
+    hidden: false
+    photos: []
+  - name: Sub-album 4
+    date: ''
+    event: ''
+    description: ''
+    cover: ''
+    hidden: false
+    photos: []
 international_heading: International Travel
 india_heading: India — home country Travel
 international:
-  - name: Hong Kong - Macao
+- name: Hong Kong - Macao
+  hidden: false
+  places:
+  - name: Hong Kong
+    date: December 2025
+    event: 17th IACMAG Conference paper presented and Travel
+    cover: /gallery-photos/hong-kong-02.jpg
     hidden: false
-    places:
-      - name: Hong Kong
-        date: December 2025
-        event: 17th IACMAG Conference paper presented and Travel
-        cover: /gallery-photos/hong-kong-02.jpg
-        hidden: false
-        photos:
-          - image: /gallery-photos/hong-kong-01.jpg
-          - image: /gallery-photos/hong-kong-02.jpg
-            caption: Tian Tan Buddha, Lantau Island
-          - image: /gallery-photos/hong-kong-03.jpg
-          - image: /gallery-photos/hong-kong-04.jpg
-          - image: /gallery-photos/hong-kong-05.jpg
-            caption: Yick Cheong Building, Quarry Bay
-          - image: /gallery-photos/hong-kong-06.jpg
-            caption: Hong Kong tram
-      - name: Macao
-        date: December 2025
-        event: One day visit during the IACMAG 2025 trip to Hong Kong
-        hidden: false
-  - name: Japan
+    sub_albums:
+    - name: IACMAG 2025
+      date: December 2025
+      event: ''
+      description: ''
+      cover: ''
+      hidden: false
+      photos:
+      - image: /gallery-photos/hong-kong-01.jpg
+      - image: /gallery-photos/hong-kong-02.jpg
+        caption: Tian Tan Buddha, Lantau Island
+      - image: /gallery-photos/hong-kong-03.jpg
+      - image: /gallery-photos/hong-kong-04.jpg
+      - image: /gallery-photos/hong-kong-05.jpg
+        caption: Yick Cheong Building, Quarry Bay
+      - image: /gallery-photos/hong-kong-06.jpg
+        caption: Hong Kong tram
+    - name: Sub-album 2
+      date: ''
+      event: ''
+      description: ''
+      cover: ''
+      hidden: false
+      photos: []
+    - name: Sub-album 3
+      date: ''
+      event: ''
+      description: ''
+      cover: ''
+      hidden: false
+      photos: []
+    - name: Sub-album 4
+      date: ''
+      event: ''
+      description: ''
+      cover: ''
+      hidden: false
+      photos: []
+  - name: Macao
+    date: December 2025
+    event: One day visit during the IACMAG 2025 trip to Hong Kong
     hidden: false
-    places:
-      - name: Osaka
-        date: May 2024
-        event: 8th International Conference on Earthquake Geotechnical Engineering
-          (8ICEGE 2024)
-        hidden: false
-        photos:
-          - image: /gallery-photos/osaka-01.jpg
-            caption: Osaka International Convention Center (Grand Cube Osaka) — venue of
-              8ICEGE 2024
-          - image: /gallery-photos/osaka-02.jpg
-          - image: /gallery-photos/osaka-03.jpg
-          - image: /gallery-photos/osaka-04.jpg
-          - image: /gallery-photos/osaka-05.jpg
-      - name: Hiroshima
-        date: May 2024
-        event: Visit during the 8ICEGE 2024 trip
-        hidden: false
-        photos:
-          - image: /gallery-photos/hiroshima-01.jpg
-            caption: Atomic Bomb Dome, Hiroshima Peace Memorial
-          - image: /gallery-photos/hiroshima-02.jpg
-            caption: Atomic Bomb Dome, Hiroshima Peace Memorial
-          - image: /gallery-photos/hiroshima-03.jpg
-            caption: Atomic Bomb Dome, Hiroshima Peace Memorial
-          - image: /gallery-photos/hiroshima-04.jpg
-          - image: /gallery-photos/hiroshima-05.jpg
-          - image: /gallery-photos/hiroshima-06.jpg
-          - image: /gallery-photos/hiroshima-07.jpg
-          - image: /gallery-photos/hiroshima-08.jpg
-            caption: Hiroshima Castle
-          - image: /gallery-photos/hiroshima-09.jpg
-          - image: /gallery-photos/hiroshima-10.jpg
-            caption: Hiroshima tram
-  - name: Kazakhstan
+    sub_albums:
+    - name: Sub-album 1
+      date: December 2025
+      event: ''
+      description: ''
+      cover: ''
+      hidden: false
+      photos: []
+    - name: Sub-album 2
+      date: ''
+      event: ''
+      description: ''
+      cover: ''
+      hidden: false
+      photos: []
+    - name: Sub-album 3
+      date: ''
+      event: ''
+      description: ''
+      cover: ''
+      hidden: false
+      photos: []
+    - name: Sub-album 4
+      date: ''
+      event: ''
+      description: ''
+      cover: ''
+      hidden: false
+      photos: []
+- name: Japan
+  hidden: false
+  places:
+  - name: Osaka
+    date: May 2024
+    event: 8th International Conference on Earthquake Geotechnical Engineering (8ICEGE 2024)
     hidden: false
-    places:
-      - name: Astana
-        date: August 2023
-        event: 17th Asian Regional Conference on Soil Mechanics and Geotechnical
-          Engineering (17ARC) — paper presented
-        cover: /gallery-photos/astana-18.jpg
-        hidden: false
-        photos:
-          - image: /gallery-photos/astana-01.jpg
-          - image: /gallery-photos/astana-02.jpg
-          - image: /gallery-photos/astana-03.jpg
-          - image: /gallery-photos/astana-04.jpg
-          - image: /gallery-photos/astana-05.jpg
-            caption: Nur Alem sphere, EXPO 2017 site
-          - image: /gallery-photos/astana-06.jpg
-          - image: /gallery-photos/astana-07.jpg
-          - image: /gallery-photos/astana-08.jpg
-          - image: /gallery-photos/astana-09.jpg
-          - image: /gallery-photos/astana-10.jpg
-          - image: /gallery-photos/astana-11.jpg
-          - image: /gallery-photos/astana-12.jpg
-            caption: At the 17ARC conference venue
-          - image: /gallery-photos/astana-13.jpg
-            caption: Nur Alem sphere, EXPO 2017 site
-          - image: /gallery-photos/astana-14.jpg
-          - image: /gallery-photos/astana-15.jpg
-          - image: /gallery-photos/astana-16.jpg
-          - image: /gallery-photos/astana-17.jpg
-          - image: /gallery-photos/astana-18.jpg
-            caption: Baiterek Tower, Astana
-          - image: /gallery-photos/astana-19.jpg
-          - image: /gallery-photos/astana-20.jpg
-          - image: /gallery-photos/astana-21.jpg
-          - image: /gallery-photos/astana-22.jpg
-            caption: Indian delegation at 17ARC
+    sub_albums:
+    - name: 8ICEGE 2024
+      date: May 2024
+      event: ''
+      description: ''
+      cover: ''
+      hidden: false
+      photos:
+      - image: /gallery-photos/osaka-01.jpg
+        caption: Osaka International Convention Center (Grand Cube Osaka) — venue of 8ICEGE 2024
+      - image: /gallery-photos/osaka-02.jpg
+      - image: /gallery-photos/osaka-03.jpg
+      - image: /gallery-photos/osaka-04.jpg
+      - image: /gallery-photos/osaka-05.jpg
+    - name: Sub-album 2
+      date: ''
+      event: ''
+      description: ''
+      cover: ''
+      hidden: false
+      photos: []
+    - name: Sub-album 3
+      date: ''
+      event: ''
+      description: ''
+      cover: ''
+      hidden: false
+      photos: []
+    - name: Sub-album 4
+      date: ''
+      event: ''
+      description: ''
+      cover: ''
+      hidden: false
+      photos: []
+  - name: Hiroshima
+    date: May 2024
+    event: Visit during the 8ICEGE 2024 trip
+    hidden: false
+    sub_albums:
+    - name: Hiroshima visit
+      date: May 2024
+      event: ''
+      description: ''
+      cover: ''
+      hidden: false
+      photos:
+      - image: /gallery-photos/hiroshima-01.jpg
+        caption: Atomic Bomb Dome, Hiroshima Peace Memorial
+      - image: /gallery-photos/hiroshima-02.jpg
+        caption: Atomic Bomb Dome, Hiroshima Peace Memorial
+      - image: /gallery-photos/hiroshima-03.jpg
+        caption: Atomic Bomb Dome, Hiroshima Peace Memorial
+      - image: /gallery-photos/hiroshima-04.jpg
+      - image: /gallery-photos/hiroshima-05.jpg
+      - image: /gallery-photos/hiroshima-06.jpg
+      - image: /gallery-photos/hiroshima-07.jpg
+      - image: /gallery-photos/hiroshima-08.jpg
+        caption: Hiroshima Castle
+      - image: /gallery-photos/hiroshima-09.jpg
+      - image: /gallery-photos/hiroshima-10.jpg
+        caption: Hiroshima tram
+    - name: Sub-album 2
+      date: ''
+      event: ''
+      description: ''
+      cover: ''
+      hidden: false
+      photos: []
+    - name: Sub-album 3
+      date: ''
+      event: ''
+      description: ''
+      cover: ''
+      hidden: false
+      photos: []
+    - name: Sub-album 4
+      date: ''
+      event: ''
+      description: ''
+      cover: ''
+      hidden: false
+      photos: []
+- name: Kazakhstan
+  hidden: false
+  places:
+  - name: Astana
+    date: August 2023
+    event: 17th Asian Regional Conference on Soil Mechanics and Geotechnical Engineering (17ARC) — paper presented
+    cover: /gallery-photos/astana-18.jpg
+    hidden: false
+    sub_albums:
+    - name: 17ARC 2023
+      date: August 2023
+      event: ''
+      description: ''
+      cover: ''
+      hidden: false
+      photos:
+      - image: /gallery-photos/astana-01.jpg
+      - image: /gallery-photos/astana-02.jpg
+      - image: /gallery-photos/astana-03.jpg
+      - image: /gallery-photos/astana-04.jpg
+      - image: /gallery-photos/astana-05.jpg
+        caption: Nur Alem sphere, EXPO 2017 site
+      - image: /gallery-photos/astana-06.jpg
+      - image: /gallery-photos/astana-07.jpg
+      - image: /gallery-photos/astana-08.jpg
+      - image: /gallery-photos/astana-09.jpg
+      - image: /gallery-photos/astana-10.jpg
+      - image: /gallery-photos/astana-11.jpg
+      - image: /gallery-photos/astana-12.jpg
+        caption: At the 17ARC conference venue
+      - image: /gallery-photos/astana-13.jpg
+        caption: Nur Alem sphere, EXPO 2017 site
+      - image: /gallery-photos/astana-14.jpg
+      - image: /gallery-photos/astana-15.jpg
+      - image: /gallery-photos/astana-16.jpg
+      - image: /gallery-photos/astana-17.jpg
+      - image: /gallery-photos/astana-18.jpg
+        caption: Baiterek Tower, Astana
+      - image: /gallery-photos/astana-19.jpg
+      - image: /gallery-photos/astana-20.jpg
+      - image: /gallery-photos/astana-21.jpg
+      - image: /gallery-photos/astana-22.jpg
+        caption: Indian delegation at 17ARC
+    - name: Sub-album 2
+      date: ''
+      event: ''
+      description: ''
+      cover: ''
+      hidden: false
+      photos: []
+    - name: Sub-album 3
+      date: ''
+      event: ''
+      description: ''
+      cover: ''
+      hidden: false
+      photos: []
+    - name: Sub-album 4
+      date: ''
+      event: ''
+      description: ''
+      cover: ''
+      hidden: false
+      photos: []
 india: []

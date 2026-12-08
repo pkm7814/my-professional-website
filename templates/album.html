@@ -9,7 +9,27 @@
   {% if album.info.event %}<p class="lead">{{ album.info.event }}</p>{% endif %}
   {% if album.info.description %}<div class="g-desc">{{ album.info.description | md }}</div>{% endif %}
 
+  {% if album.subs %}
+  <div class="albums sub-albums">
+    {% for p in album.subs %}
+    <a class="album" href="/gallery/{{ album.id }}/{{ p.slug }}/">
+      <span class="album-cover">
+        {% if p.cover %}<img src="{{ p.cover.thumb }}" alt="" width="{{ p.cover.w }}" height="{{ p.cover.h }}" loading="lazy" decoding="async">
+        {% else %}<span class="album-empty" aria-hidden="true">📷</span>{% endif %}
+        <span class="album-count">{% if p.count %}{{ p.count }} photo{{ "s" if p.count != 1 }}{% else %}Coming soon{% endif %}</span>
+      </span>
+      <span class="album-body">
+        <span class="album-title">{{ p.title }}</span>
+        {% if p.info.date %}<span class="album-date">{{ p.info.date }}</span>{% endif %}
+        {% if p.info.event %}<span class="album-event">{{ p.info.event }}</span>{% endif %}
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
   {% if album.photos %}
+  {% if album.subs %}<h2 class="album-more-title">More photos</h2>{% endif %}
   <p class="muted small">{{ album.photos | length }} photo{{ "s" if album.photos | length != 1 }} · click a photo to enlarge</p>
   <div class="g-grid album-grid">
     {% for ph in album.photos %}
@@ -18,7 +38,7 @@
     </a>
     {% endfor %}
   </div>
-  {% else %}
+  {% elif not album.subs %}
   <p class="g-empty">Photographs will be added soon.</p>
   {% endif %}
 
@@ -32,7 +52,7 @@
       <span class="album-cover">
         {% if p.cover %}<img src="{{ p.cover.thumb }}" alt="" width="{{ p.cover.w }}" height="{{ p.cover.h }}" loading="lazy" decoding="async">
         {% else %}<span class="album-empty" aria-hidden="true">📷</span>{% endif %}
-        <span class="album-count">{% if p.photos %}{{ p.photos | length }} photo{{ "s" if p.photos | length != 1 }}{% else %}Coming soon{% endif %}</span>
+        <span class="album-count">{% if p.count %}{{ p.count }} photo{{ "s" if p.count != 1 }}{% else %}Coming soon{% endif %}</span>
       </span>
       <span class="album-body">
         <span class="album-title">{{ p.title }}</span>

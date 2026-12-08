@@ -66,7 +66,11 @@ def _albums(data) -> dict:
 
 def _photos(pl) -> set:
     out = set()
-    for ph in pl.get("photos") or []:
+    items = list(pl.get("photos") or [])
+    for sa in pl.get("sub_albums") or []:
+        if isinstance(sa, dict) and not sa.get("hidden"):
+            items += sa.get("photos") or []
+    for ph in items:
         ref = ph.get("image") if isinstance(ph, dict) else ph
         if ref:
             out.add(str(ref).split("/")[-1])

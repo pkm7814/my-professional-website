@@ -241,8 +241,26 @@ content:
           - { name: cover, label: "Album cover photo (optional — otherwise the first photo)", type: image, options: { media: gallery } }
           - { name: description, label: Description, type: rich-text, options: { format: markdown } }
           - { name: hidden, label: "Hide", type: boolean }
+          - name: sub_albums
+            label: "Sub-albums (shown on the website once they have photos)"
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{name}" } }
+            fields:
+              - { name: name, label: "Sub-album name", type: string, required: true }
+              - { name: date, label: "Date (e.g. May 2024)", type: string }
+              - { name: event, label: "Event / purpose", type: string }
+              - { name: cover, label: "Cover photo (optional — otherwise the first photo)", type: image, options: { media: gallery } }
+              - { name: description, label: Description, type: rich-text, options: { format: markdown } }
+              - { name: hidden, label: "Hide", type: boolean }
+              - name: photos
+                label: Photos
+                type: object
+                list: { collapsible: { collapsed: true, summary: "{caption}" } }
+                fields:
+                  - { name: image, label: Photo, type: image, options: { media: gallery } }
+                  - { name: caption, label: Caption, type: string }
           - name: photos
-            label: Photos
+            label: "Photos outside sub-albums (optional)"
             type: object
             list: { collapsible: { collapsed: true, summary: "{caption}" } }
             fields:
@@ -268,8 +286,26 @@ content:
               - { name: cover, label: "Album cover photo (optional — otherwise the first photo)", type: image, options: { media: gallery } }
               - { name: description, label: Description, type: rich-text, options: { format: markdown } }
               - { name: hidden, label: "Hide", type: boolean }
+              - name: sub_albums
+                label: "Sub-albums (shown on the website once they have photos)"
+                type: object
+                list: { collapsible: { collapsed: true, summary: "{name}" } }
+                fields:
+                  - { name: name, label: "Sub-album name", type: string, required: true }
+                  - { name: date, label: "Date (e.g. May 2024)", type: string }
+                  - { name: event, label: "Event / purpose", type: string }
+                  - { name: cover, label: "Cover photo (optional — otherwise the first photo)", type: image, options: { media: gallery } }
+                  - { name: description, label: Description, type: rich-text, options: { format: markdown } }
+                  - { name: hidden, label: "Hide", type: boolean }
+                  - name: photos
+                    label: Photos
+                    type: object
+                    list: { collapsible: { collapsed: true, summary: "{caption}" } }
+                    fields:
+                      - { name: image, label: Photo, type: image, options: { media: gallery } }
+                      - { name: caption, label: Caption, type: string }
               - name: photos
-                label: Photos
+                label: "Photos outside sub-albums (optional)"
                 type: object
                 list: { collapsible: { collapsed: true, summary: "{caption}" } }
                 fields:
@@ -293,8 +329,26 @@ content:
               - { name: cover, label: "Album cover photo (optional — otherwise the first photo)", type: image, options: { media: gallery } }
               - { name: description, label: Description, type: rich-text, options: { format: markdown } }
               - { name: hidden, label: "Hide", type: boolean }
+              - name: sub_albums
+                label: "Sub-albums (shown on the website once they have photos)"
+                type: object
+                list: { collapsible: { collapsed: true, summary: "{name}" } }
+                fields:
+                  - { name: name, label: "Sub-album name", type: string, required: true }
+                  - { name: date, label: "Date (e.g. May 2024)", type: string }
+                  - { name: event, label: "Event / purpose", type: string }
+                  - { name: cover, label: "Cover photo (optional — otherwise the first photo)", type: image, options: { media: gallery } }
+                  - { name: description, label: Description, type: rich-text, options: { format: markdown } }
+                  - { name: hidden, label: "Hide", type: boolean }
+                  - name: photos
+                    label: Photos
+                    type: object
+                    list: { collapsible: { collapsed: true, summary: "{caption}" } }
+                    fields:
+                      - { name: image, label: Photo, type: image, options: { media: gallery } }
+                      - { name: caption, label: Caption, type: string }
               - name: photos
-                label: Photos
+                label: "Photos outside sub-albums (optional)"
                 type: object
                 list: { collapsible: { collapsed: true, summary: "{caption}" } }
                 fields:

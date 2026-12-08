@@ -303,7 +303,8 @@ def prefix_paths(page_html: str, prefix: str) -> str:
 #
 # data/gallery.yaml (edited in the admin editor):
 #   international: [ {name: Country, places: [ {name, date, event, description,
-#                     photos: [ {image: /gallery-photos/x.jpg, caption} ]} ]} ]
+#                     photos: [ {image: /gallery-photos/x.jpg, caption} ],
+#                     sub_albums: [ {name, date, event, description, cover, photos} ]} ]} ]
 #   india:         [ {name: State,   places: [...]} ]
 # Photo files live in gallery/photos/. They are resized (1600 px + 600 px
 # thumbnail), turned upright and stripped of all metadata (incl. GPS) on build.
@@ -353,30 +354,52 @@ def build_gallery(out_dir: Path) -> list[dict]:
                 if not pl or not pl.get("name") or pl.get("hidden"):
                     continue
                 pid = f"{gid}-{slugify(pl['name'])}"
-                photos = []
-                for i, ph in enumerate(pl.get("photos") or [], 1):
-                    ref = ph.get("image") if isinstance(ph, dict) else ph
-                    caption = (ph.get("caption") if isinstance(ph, dict) else "") or ""
-                    src = _photo_source(ref)
-                    if src is None:
-                        print(f"warning: gallery photo not found: {ref}")
+
+                def photo_list(items, label):
+                    out = []
+                    for i, ph in enumerate(items or [], 1):
+                        ref = ph.get("image") if isinstance(ph, dict) else ph
+                        caption = (ph.get("caption") if isinstance(ph, dict) else "") or ""
+                        src = _photo_source(ref)
+                        if src is None:
+                            print(f"warning: gallery photo not found: {ref}")
+                            continue
+                        if src not in done:
+                            done[src] = _process_photo(src, out_dir, slugify(src.stem) or f"photo-{len(done)+1}")
+                        res = done[src]
+                        out.append({"full": res["full"], "thumb": res["thumb"],
+                                    "w": res["thumb_size"][0], "h": res["thumb_size"][1], "caption": caption,
+                                    "alt": caption or f"{label} — photo {i}"})
+                    return out
+
+                def cover_of(info, photos):
+                    if info.get("cover") and _photo_source(info["cover"]):
+                        src = _photo_source(info["cover"])
+                        if src not in done:
+                            done[src] = _process_photo(src, out_dir, slugify(src.stem) or f"photo-{len(done)+1}")
+                        r = done[src]
+                        return {"thumb": r["thumb"], "w": r["thumb_size"][0], "h": r["thumb_size"][1]}
+                    return {k: photos[0][k] for k in ("thumb", "w", "h")} if photos else None
+
+                photos = photo_list(pl.get("photos"), pl["name"])
+                # sub-albums: shown only once they have photos (empty ones wait in the editor)
+                subs, used = [], set()
+                for sa in pl.get("sub_albums") or []:
+                    if not isinstance(sa, dict) or not sa.get("name") or sa.get("hidden"):
                         continue
-                    if src not in done:
-                        done[src] = _process_photo(src, out_dir, slugify(src.stem) or f"photo-{len(done)+1}")
-                    res = done[src]
-                    photos.append({"full": res["full"], "thumb": res["thumb"],
-                                   "w": res["thumb_size"][0], "h": res["thumb_size"][1], "caption": caption,
-                                   "alt": caption or f"{pl['name']} — photo {i}"})
-                cover = None
-                if pl.get("cover") and _photo_source(pl["cover"]):
-                    src = _photo_source(pl["cover"])
-                    if src not in done:
-                        done[src] = _process_photo(src, out_dir, slugify(src.stem) or f"photo-{len(done)+1}")
-                    r = done[src]
-                    cover = {"thumb": r["thumb"], "w": r["thumb_size"][0], "h": r["thumb_size"][1]}
-                elif photos:
-                    cover = {k: photos[0][k] for k in ("thumb", "w", "h")}
-                places.append({"id": pid, "title": pl["name"], "info": pl, "photos": photos, "cover": cover})
+                    sph = photo_list(sa.get("photos"), f"{pl['name']} — {sa['name']}")
+                    if not sph:
+                        continue
+                    slug = slugify(sa["name"]) or "album"
+                    while slug in used:
+                        slug += "-2"
+                    used.add(slug)
+                    subs.append({"id": f"{pid}-{slug}", "slug": slug, "title": sa["name"], "info": sa,
+                                 "photos": sph, "cover": cover_of(sa, sph), "count": len(sph)})
+                cover = cover_of(pl, photos) or (subs[0]["cover"] if subs else None)
+                count = len(photos) + sum(x["count"] for x in subs)
+                places.append({"id": pid, "title": pl["name"], "info": pl, "photos": photos, "cover": cover,
+                               "subs": subs, "count": count})
             if places:
                 groups.append({"id": gid, "title": g["name"], "places": places, "section_title": data.get(f"{key}_heading") or default_title})
         if groups:
@@ -542,6 +565,11 @@ def build(include_drafts=False, strict=False) -> Path:
                               page={"title": f"{alb['title']} — {grp['title'] or sec['title']}",
                                     "description": f"Photos from {alb['title']}, {grp['title'] or sec['title']}."},
                               album=alb, group=grp, section=sec, gallery_page=meta)
+                        for sub in alb["subs"]:
+                            write(f"/gallery/{alb['id']}/{sub['slug']}/", "subalbum.html",
+                                  page={"title": f"{sub['title']} — {alb['title']}",
+                                        "description": f"Photos: {sub['title']}, {alb['title']}."},
+                                  sub=sub, album=alb, group=grp, section=sec, gallery_page=meta)
         write(url, template, needs_python=flags["python"], page=meta, content=content, sections=sections,
               needs_plot=flags["plot"], needs_math=has_math,
               needs_contact=any(s.get("type") == "contact_form" for s in sections), **extra)

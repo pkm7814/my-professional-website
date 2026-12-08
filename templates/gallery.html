@@ -28,7 +28,7 @@
           <span class="album-cover">
             {% if p.cover %}<img src="{{ p.cover.thumb }}" alt="" width="{{ p.cover.w }}" height="{{ p.cover.h }}" loading="lazy" decoding="async">
             {% else %}<span class="album-empty" aria-hidden="true">📷</span>{% endif %}
-            <span class="album-count">{% if p.photos %}{{ p.photos | length }} photo{{ "s" if p.photos | length != 1 }}{% else %}Coming soon{% endif %}</span>
+            <span class="album-count">{% if p.count %}{{ p.count }} photo{{ "s" if p.count != 1 }}{% else %}Coming soon{% endif %}</span>
           </span>
           <span class="album-body">
             <span class="album-title">{{ p.title }}</span>

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block main %}
+<article class="prose gallery-page album-page">
+  <p class="crumbs"><a href="/gallery/">{{ gallery_page.title or "Gallery" }}</a> / <a href="/gallery/#{{ group.id }}">{{ group.title or section.title }}</a> / <a href="/gallery/{{ album.id }}/">{{ album.title }}</a> /</p>
+  <div class="album-head">
+    <h1>{{ sub.title }}</h1>
+    {% if sub.info.date %}<span class="g-date">{{ sub.info.date }}</span>{% endif %}
+  </div>
+  {% if sub.info.event %}<p class="lead">{{ sub.info.event }}</p>{% endif %}
+  {% if sub.info.description %}<div class="g-desc">{{ sub.info.description | md }}</div>{% endif %}
+
+  <p class="muted small">{{ sub.count }} photo{{ "s" if sub.count != 1 }} · click a photo to enlarge</p>
+  <div class="g-grid album-grid">
+    {% for ph in sub.photos %}
+    <a class="g-item" href="{{ ph.full }}" data-caption="{{ ph.caption or sub.title }}" data-group="{{ sub.id }}">
+      <img src="{{ ph.thumb }}" alt="{{ ph.alt }}" width="{{ ph.w }}" height="{{ ph.h }}" loading="lazy" decoding="async">
+    </a>
+    {% endfor %}
+  </div>
+
+  {% set others = album.subs | rejectattr("id", "equalto", sub.id) | list %}
+  {% if others %}
+  <h2 class="album-more-title">More from {{ album.title }}</h2>
+  <div class="albums sub-albums">
+    {% for p in others %}
+    <a class="album" href="/gallery/{{ album.id }}/{{ p.slug }}/">
+      <span class="album-cover">
+        {% if p.cover %}<img src="{{ p.cover.thumb }}" alt="" width="{{ p.cover.w }}" height="{{ p.cover.h }}" loading="lazy" decoding="async">
+        {% else %}<span class="album-empty" aria-hidden="true">📷</span>{% endif %}
+        <span class="album-count">{{ p.count }} photo{{ "s" if p.count != 1 }}</span>
+      </span>
+      <span class="album-body">
+        <span class="album-title">{{ p.title }}</span>
+        {% if p.info.date %}<span class="album-date">{{ p.info.date }}</span>{% endif %}
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <p><a class="button" href="/gallery/{{ album.id }}/">← Back to {{ album.title }}</a></p>
+</article>
+
+<dialog class="lightbox" aria-label="Photo viewer">
+  <button class="lb-close" aria-label="Close">×</button>
+  <button class="lb-prev" aria-label="Previous photo">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-next" aria-label="Next photo">›</button>
+</dialog>
+<script src="/js/gallery.js" defer></script>
+{% endblock %}

@@ -153,11 +153,33 @@ class BuiltSite(unittest.TestCase):
                 for pl in places:
                     self.assertIn(str(pl["name"]), g, f"gallery is missing {pl['name']}")
 
+    def test_sub_albums_with_photos_are_shown(self):
+        data = build.load_yaml(ROOT / "data" / "gallery.yaml", {}) or {}
+        gdir = self.out / "gallery"
+        if not (gdir / "index.html").exists():
+            return
+        pages = {p.parent.name: html.unescape(p.read_text(encoding="utf-8")) for p in gdir.glob("*/index.html")}
+        places = list(data.get("academic") or [])
+        for sec in ("international", "india"):
+            for grp in data.get(sec) or []:
+                if grp and not grp.get("hidden"):
+                    places += grp.get("places") or []
+        for pl in places:
+            if not pl or pl.get("hidden"):
+                continue
+            for sa in pl.get("sub_albums") or []:
+                if sa and sa.get("name") and sa.get("photos") and not sa.get("hidden"):
+                    self.assertTrue(any(str(sa["name"]) in c for c in pages.values()),
+                                    f"sub-album {sa['name']} of {pl['name']} is not shown")
+
     def test_every_album_has_a_page(self):
         gpage = self.out / "gallery" / "index.html"
         if not gpage.exists():
             return
-        for href in re.findall(r'class="album" href="([^"]+)"', gpage.read_text(encoding="utf-8")):
+        hrefs = []
+        for page in [gpage, *(self.out / "gallery").glob("*/index.html")]:
+            hrefs += re.findall(r'class="album" href="([^"]+)"', page.read_text(encoding="utf-8"))
+        for href in hrefs:
             prefix = build.base_path(build.load_site())
             target = self.out / href[len(prefix):].lstrip("/") / "index.html"
             self.assertTrue(target.exists(), f"album page {href} missing")
