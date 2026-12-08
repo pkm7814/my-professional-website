@@ -182,6 +182,7 @@ content:
           - { name: orcid, label: "ORCID (link)", type: string }
           - { name: researchgate, label: ResearchGate, type: string }
           - { name: github, label: GitHub, type: string }
+          - { name: travel, label: "Travel website (Dr. Pavan on Wheels)", type: string }
       - { name: orcid_id, label: "ORCID iD (publications sync automatically)", type: string }
       - name: scholar_metrics
         label: "Google Scholar numbers — optional. Leave Citations empty to show automatic numbers (OpenAlex, updated daily)."

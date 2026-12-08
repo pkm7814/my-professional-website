@@ -20,6 +20,7 @@ links:
   orcid: https://orcid.org/0009-0003-1623-5090
   researchgate: ""
   github: ""
+  travel: https://pkm7814.github.io/pavan-on-wheels/
 orcid_id: 0009-0003-1623-5090
 scholar_metrics:
   citations: ""
@@ -41,3 +42,5 @@ nav:
     url: /gallery/
   - label: Contact
     url: /contact/
+  - label: Travel ↗
+    url: https://pkm7814.github.io/pavan-on-wheels/
