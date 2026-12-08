@@ -1,6 +1,6 @@
 ---
 title: Gallery
-subtitle: Photographs from international conferences and field visits across India.
+subtitle: Photographs from my academic journey and international conferences.
 description: Photo gallery of conferences and field visits by Dr. Pavan Kumar Meena.
 header_image: /img/about-collage.jpg
 header_image_alt: Collage of Dr. Pavan Kumar Meena on field visits and travels
