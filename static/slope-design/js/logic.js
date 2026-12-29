@@ -222,7 +222,33 @@ function checks(R, site, v, d, F, ack, strict) {
   return out.sort((a, b) => o[a.level] - o[b.level]);
 }
 
+/* Turn the answers of the map services into plain text. Each returns null when the service has nothing at the pin. */
+const WRB = { Acrisols: "acid clayey soil", Alisols: "acid clayey soil", Andosols: "volcanic ash soil", Arenosols: "deep sand", Calcisols: "lime-rich dry-land soil", Cambisols: "young, weakly developed soil", Chernozems: "dark humus-rich soil", Cryosols: "frozen ground", Ferralsols: "deeply weathered red soil", Fluvisols: "river-laid soil", Gleysols: "wet soil with shallow groundwater", Gypsisols: "gypsum-rich dry-land soil", Histosols: "peat", Kastanozems: "dark dry-grassland soil", Leptosols: "thin soil over rock", Lixisols: "weathered clayey soil", Luvisols: "soil with clay washed down to the subsoil", Nitisols: "deep red clayey soil", Phaeozems: "dark humus-rich soil", Planosols: "coarse layer over dense clay", Plinthosols: "lateritic soil", Podzols: "bleached sandy soil", Regosols: "loose young soil with little development", Solonchaks: "salty soil", Solonetz: "sodic clayey soil", Stagnosols: "soil with trapped surface water", Umbrisols: "dark acid topsoil", Vertisols: "swelling and shrinking clay, as in black cotton soil" };
+const title = s => s.toLowerCase().replace(/(^|[^a-z'’])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(And|Of|The)\b/g, m => m.toLowerCase());
+const read = {
+  soil(cls, tex) {
+    const p = (cls && cls.wrb_class_probability || []).filter(x => x[1] > 0).slice(0, 3); let t = null;
+    if (tex && tex.properties) { const g = {}; for (const l of tex.properties.layers) { const m = l.depths[0].values.mean; if (m != null) g[l.name] = Math.round(m / l.unit_measure.d_factor); } if (g.sand != null && g.clay != null && g.silt != null) t = `At 60 to 100 cm depth: sand ${g.sand}%, silt ${g.silt}%, clay ${g.clay}%` + (g.cfvo != null ? `, stones ${g.cfvo}% by volume.` : "."); }
+    if (!p.length && !t) return null;
+    return { value: p.length ? p.map((x, i) => `${x[0]}${i ? "" : WRB[x[0]] ? ` (${WRB[x[0]]})` : ""}, ${x[1]}% likely`).join("; ") : t.replace(/\.$/, ""), note: [p.length && t, !t && "No grain-size value at the pin.", "World soil names, 250 m grid. Not a soil classification to IS 1498."].filter(Boolean).join(" ") };
+  },
+  geology(j) {
+    const a = j && j.features && j.features[0] && j.features[0].attributes; if (!a || !(a.index_ || "").trim()) return null;
+    const full = s => title(s.trim().replace(/^UNDIFF\.\s*/, "Undifferentiated ").replace(/COASTA\b/, "COASTAL").replace(/\*$/, "…")).replace(/\s*\bSgp\./g, " Supergroup").replace(/\s*\bGp\./g, " Group").replace(/\s*\bFm\./g, " Formation").replace(/ (Group|Supergroup|Formation)\(/g, " $1 (");
+    const g = (a.group_ || "").trim(), n = full(a.index_), G = g && !a.index_.includes(g) ? full(g).replace(/ Group$/, "") + " Group" : "";
+    return { value: n + (G ? `; ${G}` : ""), note: `Age: ${title(a.age || "not stated").replace(/ - /g, " to ")}.` + (/ = /.test(n + G) ? " “=” marks names for the same rocks." : "") };
+  },
+  landform(j) { const a = j && j.features && j.features[0] && j.features[0].attributes, n = a && (a.description_final || "").trim(); return n ? { value: n[0] + n.slice(1).toLowerCase(), note: "" } : null; },
+  bhuvan(j) { const a = j && j.features && j.features[0] && j.features[0].properties; if (!a || !a.DESCR_1) return null; const f = s => s.trim().replace(/built\s*-?up/i, "Built-up land"), x = f(a.DESCR_1), y = (a.DESCR_2 || "").trim(); return { value: x + (y && y.toLowerCase() !== x.toLowerCase() ? ", " + y.toLowerCase() : ""), note: "At the pin, 2015-16." }; },
+  sentinel(j, year) {
+    const c = j && j.histograms && j.histograms[0] && j.histograms[0].counts; if (!c) return null;
+    const N = { 1: "water", 2: "trees", 4: "flooded vegetation", 5: "crops", 7: "built-up land", 8: "bare ground", 9: "snow or ice", 11: "grass and scrub" }, r = Object.keys(N).map(k => [N[k], c[k] || 0]), t = r.reduce((s, x) => s + x[1], 0); if (!t) return null;
+    const s = r.map(x => [x[0], Math.round(x[1] / t * 100)]).filter(x => x[1] >= 5).sort((p, q) => q[1] - p[1]).slice(0, 4).map(x => `${x[0]} ${x[1]}%`).join(", ");
+    return { value: s[0].toUpperCase() + s.slice(1), note: `Share of the land within about 1 km of the pin, ${year}.` };
+  },
+  power(j) { const v = j && j.properties && j.properties.parameter && j.properties.parameter.PRECTOTCORR; return v && v.ANN > 0 ? { value: Math.round(v.ANN * 365.25), note: "Mean of recent years on a coarse grid of about 50 km. It can be far off in hills." } : null; }
+};
 function visible(f, v) { return !f.show || Object.entries(f.show).every(([k, a]) => a.includes(v[k])); }
-const api = { num, km, inGeom, nearGeom, seismicZone, terrainOf, baseline, derive, checks, visible, isGeo };
+const api = { num, km, inGeom, nearGeom, seismicZone, terrainOf, baseline, derive, checks, visible, isGeo, read };
 if (typeof module !== "undefined") module.exports = api; else root.Logic = api;
 })(typeof window !== "undefined" ? window : globalThis);

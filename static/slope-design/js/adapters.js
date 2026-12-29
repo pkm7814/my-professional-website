@@ -1,5 +1,6 @@
 /* Data adapters. Each returns {value, note, src, status}.
-   status: "record" (bundled, cited), "live" (service answered), "estimate", "none".
+   status: "record" (bundled, cited), "live" (read from an official map at the pin), "model" (worldwide
+   model or satellite estimate at the pin), "estimate", "none". An item may also carry page, link and also (the CGWB district record).
    Set a URL in config.js to replace a bundled dataset with a live service. */
 window.Adapters = (function () {
   const C = window.RSS_CONFIG;
@@ -49,22 +50,48 @@ window.Adapters = (function () {
     }
     return { ...Logic.terrainOf(pct, sea), pct, src };
   }
+  /* Map services asked at the pin. Each item has its own source; a service that does not answer is left out, never guessed. */
+  const S = C.services, LULC = { "Andaman and Nicobar Islands": "AN", "Andhra Pradesh": "AP", "Arunachal Pradesh": "AR", "Assam": "AS", "Bihar": "BR", "Chandigarh": "CH", "Chhattisgarh": "CG", "Delhi": "DL", "Goa": "GA", "Gujarat": "GJ", "Haryana": "HR", "Himachal Pradesh": "HP", "Jammu and Kashmir": "JK", "Jharkhand": "JH", "Karnataka": "KA", "Kerala": "KL", "Lakshadweep": "LD", "Madhya Pradesh": "MP", "Maharashtra": "MH", "Manipur": "MN", "Meghalaya": "ML", "Mizoram": "MZ", "Nagaland": "NL", "Odisha": "OD", "Puducherry": "PY", "Punjab": "PB", "Rajasthan": "RJ", "Sikkim": "SK", "Tamil Nadu": "TN", "Telangana": "TS", "Tripura": "TR", "Uttar Pradesh": "UP", "Uttarakhand": "UK", "West Bengal": "WB" };
+  const quiet = u => getJSON(u).catch(() => null), hit = (x, src, link, status) => x && { ...x, src, link, status: status || "live" };
+  const esri = (url, f, lat, lon) => `${url}/query?` + new URLSearchParams({ geometry: `${lon},${lat}`, geometryType: "esriGeometryPoint", inSR: 4326, spatialRel: "esriSpatialRelIntersects", outFields: f, returnGeometry: false, f: "json" });
+  const viewer = (id, lat, lon) => `https://www.arcgis.com/apps/mapviewer/index.html?layers=${id}&center=${lon},${lat}&level=11`;
+  const at = {
+    async soil(lat, lon) {
+      const a = `${S.soil}/classification/query?lon=${lon}&lat=${lat}&number_classes=5`, b = `${S.soil}/properties/query?lon=${lon}&lat=${lat}&property=sand&property=silt&property=clay&property=cfvo&depth=60-100cm&value=mean`;
+      return hit(Logic.read.soil(...await Promise.all([quiet(a), quiet(b)])), "SOILGRIDS", a, "model");
+    },
+    async geology(lat, lon) { return hit(Logic.read.geology(await quiet(esri(S.geology, "index_,age,supergroup,group_", lat, lon))), "GSI_GEO", viewer("51e82cc8f0d54848b230e9631ab6ef2e", lat, lon)); },
+    async physio(lat, lon) { return hit(Logic.read.landform(await quiet(esri(S.landform, "description_final", lat, lon))), "GSI_GM", viewer("b1ce81193ada4bd4a12dda6649b3530e", lat, lon)); },
+    async cover(lat, lon, state) {
+      const c = LULC[state], d = .001;
+      if (c) { const L = `lulc:${c}_LULC50K_1516`, u = f => `${S.cover}?` + new URLSearchParams({ SERVICE: "WMS", VERSION: "1.1.1", REQUEST: "GetFeatureInfo", LAYERS: L, QUERY_LAYERS: L, SRS: "EPSG:4326", BBOX: [lon - d, lat - d, lon + d, lat + d].map(x => x.toFixed(5)), WIDTH: 101, HEIGHT: 101, X: 50, Y: 50, INFO_FORMAT: f }), r = hit(Logic.read.bhuvan(await quiet(u("application/json"))), "BHUVAN", u("text/plain")); if (r) return r; }
+      const y = 2024, ky = 1 / 110.57, kx = 1 / (111.32 * Math.cos(lat * Math.PI / 180)), v = `${S.cover2}/computeHistograms?` + new URLSearchParams({ geometryType: "esriGeometryEnvelope", geometry: JSON.stringify({ xmin: lon - kx, ymin: lat - ky, xmax: lon + kx, ymax: lat + ky, spatialReference: { wkid: 4326 } }), time: `${Date.UTC(y, 0, 1)},${Date.UTC(y, 11, 31)}`, f: "json" });
+      return hit(Logic.read.sentinel(await quiet(v), y), "S2LC", "", "model");
+    },
+    async rain(lat, lon) { const u = `${S.rain}?parameters=PRECTOTCORR&community=AG&longitude=${lon}&latitude=${lat}&format=JSON`; return hit(Logic.read.power(await quiet(u)), "POWER", u, "model"); }
+  };
+  const seen = {}; // one pin is asked once in a visit; a failed answer is asked again
+  const ask = (n, lat, lon, st) => { const k = [n, lat, lon, st].join(); return seen[k] = seen[k] || at[n](lat, lon, st).then(r => { if (!r) delete seen[k]; return r; }, () => { delete seen[k]; return null; }); };
   /* loc: {state, district, lat, lon, terrain}; D: loaded data files */
   async function fetchSite(loc, D) {
     const id = Object.keys(D.sites).find(k => D.sites[k].state === loc.state && D.sites[k].district === loc.district);
-    const s = id && D.sites[id], src = "CGWB_" + id, q = { lat: loc.lat, lon: loc.lon, state: loc.state, district: loc.district };
-    const [soil, geology, water, rain, cover, seis] = await Promise.all(["soil", "geology", "water", "rain", "cover", "seismic"].map(n => live(n, q)));
-    const rec = (value, note) => value == null ? { value: null, status: "none" } : { value, note, src, status: "record" };
+    const s = id && D.sites[id], src = "CGWB_" + id, q = { lat: loc.lat, lon: loc.lon, state: loc.state, district: loc.district }, la = +(+loc.lat).toFixed(5), lo = +(+loc.lon).toFixed(5);
+    const own = ["soil", "geology", "water", "rain", "cover", "seismic"].map(n => live(n, q)), normal = (D.rain[loc.state] || {})[loc.district];
+    const [soil, geology, water, rain, cover, seis, pSoil, pGeo, pLand, pCover, pRain] = await Promise.all([...own, ask("soil", la, lo), ask("geology", la, lo), ask("physio", la, lo), ask("cover", la, lo, loc.state), normal ? null : ask("rain", la, lo)]);
+    const rec = (value, note) => value == null ? { value: null, status: "none" } : { value, note: note || "", src, page: s.page, status: "record" };
+    /* The item's own source leads; the CGWB district record is shown beside it, or alone when the service is silent. */
+    const both = (x, r) => !x ? (r.value == null ? { ...r, note: "The map service gave no answer here. Try “Fetch again”." } : { ...r, note: (r.note ? r.note + " " : "") + "The map service did not answer, so this is the district record." }) : r.value == null ? x : { ...x, also: r };
     const rng = a => a ? `${a[0]} to ${a[1]} m` : null;
     let w = { value: null, status: "none" };
-    if (s) w = s.dwPre ? { value: `${rng(s.dwPre)} before monsoon, ${rng(s.dwPost)} after`, shallow: Math.min(s.dwPre[0], s.dwPost[0]), note: s.dwNote, src, status: "record" } : { value: "No district range on record", note: s.dwNote, src, status: "record" };
+    if (s) w = s.dwPre ? { value: `${rng(s.dwPre)} before monsoon, ${rng(s.dwPost)} after`, shallow: Math.min(s.dwPre[0], s.dwPost[0]), note: s.dwNote, src, page: s.page, status: "record" } : { value: "No district range on record", note: s.dwNote, src, page: s.page, status: "record" };
     const z = Logic.seismicZone(D.seismic, loc.state, loc.lat, loc.lon);
     let sz = { ...z, value: z.zone && `Zone ${z.zone}, Z = ${D.seismic.Z[z.zone].toFixed(2)}`, note: z.basis, src: "PIB", status: z.zone ? (z.confirm ? "estimate" : "record") : "none" };
     if (seis && D.seismic.Z[seis.value]) sz = { ...seis, zone: seis.value, basis: seis.note, confirm: false, near: z.near, value: `Zone ${seis.value}, Z = ${D.seismic.Z[seis.value].toFixed(2)}` };
+    const imd = normal ? { value: normal, note: "Normal for the district, 1951 to 2000.", src: "IMD", status: "record" } : pRain, r = rec(s && s.rain, s && s.rainNote);
     return {
-      record: id || null, page: s ? s.page : "", terrain: loc.terrain,
-      seismic: sz, soil: soil || rec(s && s.soil, ""), geology: geology || rec(s && s.geology, ""), water: water || w,
-      rain: rain || rec(s && s.rain, s && s.rainNote), cover: cover || rec(s && s.cover, ""), physio: rec(s && s.physio, "")
+      record: id || null, page: s ? s.page : "", terrain: loc.terrain, seismic: sz, water: water || w,
+      soil: soil || both(pSoil, rec(s && s.soil)), geology: geology || both(pGeo, rec(s && s.geology)), rain: rain || both(imd, r),
+      cover: cover || both(pCover, rec(s && s.cover)), physio: both(pLand, rec(s && s.physio))
     };
   }
   /* Place search. Bundled post offices and towns answer first; the online service is asked only on request. */

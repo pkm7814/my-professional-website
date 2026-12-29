@@ -137,6 +137,55 @@
   "url": "https://developers.google.com/maps/documentation/javascript/elevation",
   "note": "Use for siting only; take design levels from survey."
  },
+ "SOILGRIDS": {
+  "cite": "SoilGrids 2.0, ISRIC World Soil Information",
+  "by": "ISRIC, SoilGrids",
+  "tier": "T1",
+  "url": "https://soilgrids.org/",
+  "note": "Soil groups and grain sizes predicted worldwide on a 250 m grid. It is a model, not a survey, and gives no strength values. India's own soil maps are kept by ICAR-NBSS&LUP on the BHOOMI geoportal, which has no open service this tool can read. Licence CC BY 4.0."
+ },
+ "GSI_GEO": {
+  "cite": "Geological Survey of India, Geological map of India, 1:2,000,000",
+  "by": "Geological Survey of India",
+  "tier": "T1",
+  "url": "https://www.arcgis.com/home/item.html?id=51e82cc8f0d54848b230e9631ab6ef2e",
+  "note": "Published through Esri India's Living Atlas. For regional use only, not for a single site. GSI's own viewer, Bhukosh (bhukosh.gsi.gov.in), has more detailed sheets."
+ },
+ "GSI_GM": {
+  "cite": "Geological Survey of India, Geomorphology of India, 1:250,000",
+  "by": "Geological Survey of India",
+  "tier": "T1",
+  "url": "https://www.arcgis.com/home/item.html?id=b1ce81193ada4bd4a12dda6649b3530e",
+  "note": "Published through Esri India's Living Atlas. For regional use only, not for a single site."
+ },
+ "BHUVAN": {
+  "cite": "NRSC, ISRO: Land Use Land Cover map, 1:50,000, 2015-16 (Bhuvan)",
+  "by": "NRSC, ISRO (Bhuvan)",
+  "tier": "T1",
+  "url": "https://bhuvan-app1.nrsc.gov.in/thematic/thematic/index.php",
+  "note": "On the Bhuvan page choose the theme “Land Use Land Cover(50K):2015-16” and the state. The land may have changed since."
+ },
+ "S2LC": {
+  "cite": "Sentinel-2 10 m land cover, by Impact Observatory, Microsoft and Esri",
+  "by": "Impact Observatory and Esri",
+  "tier": "T1",
+  "url": "https://livingatlas.arcgis.com/landcover/",
+  "note": "Classified by computer from satellite pictures. Used where ISRO's Bhuvan map gives no answer."
+ },
+ "IMD": {
+  "cite": "India Meteorological Department: District Rainfall Normal, 1951-2000 (data.gov.in)",
+  "by": "India Meteorological Department",
+  "tier": "T2",
+  "url": "https://www.data.gov.in/catalog/district-rainfall-normal-mm-monthly-seasonal-and-annual-data-period-1951-2000",
+  "note": "District average of rain gauges, with district limits as in the IMD table. The values here come from public copies of the table; three copies were compared and are identical. For drain design use the nearest gauge and its short-period intensity."
+ },
+ "POWER": {
+  "cite": "NASA POWER, long-term mean precipitation (PRECTOTCORR)",
+  "by": "NASA POWER",
+  "tier": "T1",
+  "url": "https://power.larc.nasa.gov/",
+  "note": "Used only for districts that are not in the IMD table, mostly those formed after 2001."
+ },
  "VILL": {
   "cite": "Sub-district and village names: indian-cities-and-villages dataset (Census 2011 era)",
   "tier": "T2",
@@ -210,7 +259,7 @@
   "note": "District-level record. It does not replace a borehole or piezometer at the site."
  },
  "CGWB_jaipur": {
-  "cite": "CGWB, Ground Water Information, Jaipur District, Rajasthan",
+  "cite": "CGWB, Ground Water Information, Jaipur District, Rajasthan (2013)",
   "tier": "T1",
   "url": "https://cgwb.gov.in/sites/default/files/2022-10/jaipur.pdf",
   "note": "District-level record. It does not replace a borehole or piezometer at the site."

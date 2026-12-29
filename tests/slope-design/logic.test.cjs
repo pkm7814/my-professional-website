@@ -120,3 +120,24 @@ console.log("site response and stability tests passed");
 { // terrain classes by ground slope (IRC cross-slope limits) and the India limit
   const assert = require("assert"), L = require("../../static/slope-design/js/logic.js"), t = (p, s) => L.terrainOf(p, s).t;
   assert.equal(t(3), "plain"); assert.equal(t(10), "plain"); assert.equal(t(12), "rolling"); assert.equal(t(25), "rolling"); assert.equal(t(26), "hilly"); assert.equal(t(3, true), "coastal"); assert.equal(t(40, true), "hilly"); console.log("terrain tests passed"); }
+/* Regional site data: the answers of the map services, as they came in December 2026 */
+{const r=L.read,f=a=>({features:[{attributes:a}]});
+let g=r.geology(f({index_:"DAGSHAI = LOWER DHARAMSHALA / LOWER MUR*",age:"EOCENE - MIOCENE",group_:"SIRMUR = DHARAMSHALA Gp."}));
+assert.equal(g.value,"Dagshai = Lower Dharamshala / Lower Mur…; Sirmur = Dharamshala Group");assert(/^Age: Eocene to Miocene\./.test(g.note));
+assert.equal(r.geology(f({index_:"UNDIFF.FLUVIAL / AEOLIAN / COASTA & GLACIAL SEDIMENTS",age:"QUATERNARY",group_:" "})).value,"Undifferentiated Fluvial / Aeolian / Coastal & Glacial Sediments");
+assert.equal(r.geology(f({index_:"CHITRADURGA Gp. (DHARWAR SGp.)",age:"ARCHAEAN",group_:"CHITRADURGA"})).value,"Chitradurga Group (Dharwar Supergroup)");
+assert.equal(r.geology(f({index_:"GARHWAL Gp.(BERINAG = CHAMOLI = NAGNITHANK Fm.)",age:"MESOPROTEROZOIC",group_:"GARHWAL"})).value,"Garhwal Group (Berinag = Chamoli = Nagnithank Formation)");
+assert.equal(r.landform(f({description_final:"Piedmont Alluvial Plain"})).value,"Piedmont alluvial plain");
+assert.equal(r.bhuvan({features:[{properties:{DESCR_1:"Builtup",DESCR_2:"Urban"}}]}).value,"Built-up land, urban");
+assert.equal(r.sentinel({histograms:[{counts:[0,2490,16639,0,0,0,0,34825,387,0,0,1355]}]},2024).value,"Built-up land 63%, trees 30%");
+const lay=(n,m)=>({name:n,unit_measure:{d_factor:10},depths:[{values:{mean:m}}]}),tx=(...a)=>({properties:{layers:[lay("cfvo",a[0]),lay("clay",a[1]),lay("sand",a[2]),lay("silt",a[3])]}});
+let s=r.soil({wrb_class_probability:[["Cambisols",23],["Luvisols",18],["Leptosols",18],["Regosols",12]]},tx(83,282,383,335));
+assert.equal(s.value,"Cambisols (young, weakly developed soil), 23% likely; Luvisols, 18% likely; Leptosols, 18% likely");assert(/sand 38%, silt 34%, clay 28%, stones 8%/.test(s.note));
+assert(/No grain-size value/.test(r.soil({wrb_class_probability:[["Cambisols",23]]},tx(null,null,null,null)).note));
+assert.equal(r.power({properties:{parameter:{PRECTOTCORR:{ANN:3.08}}}}).value,1125);
+for(const k of["soil","geology","landform","bhuvan","sentinel","power"])for(const x of[null,{},{features:[]},{error:{code:400}}])assert.equal(r[k](x,x),null);
+const rn=J("rain.json");for(const[a,b,c]of[["Himachal Pradesh","Mandi",1506.9],["Himachal Pradesh","Shimla",1041.4],["Rajasthan","Jodhpur",308.1],["Uttar Pradesh","Prayagraj",902.6]])assert.equal(rn[a][b],c);
+for(const k of["SOILGRIDS","GSI_GEO","GSI_GM","BHUVAN","S2LC","IMD","POWER"])assert(S[k]&&/^https:/.test(S[k].url)&&S[k].by);
+const cfg=fs.readFileSync(path.join(__dirname,"../../static/slope-design/js/config.js"),"utf8"),csp=fs.readFileSync(path.join(__dirname,"../../static/slope-design/index.html"),"utf8").match(/connect-src ([^;]+)/)[1];
+for(const m of cfg.match(/services: \{[\s\S]*?\n  \}/)[0].matchAll(/https:\/\/[^/"]+/g))assert(csp.includes(m[0]),m[0]);
+console.log("site data readers passed");}

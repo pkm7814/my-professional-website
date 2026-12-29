@@ -55,7 +55,7 @@
    9.06,
    60.75
   ],
-  "dwNote": "Handpump data, year not stated. Springs common.",
+  "dwNote": "Handpump data, 2006. Springs common.",
   "cover": "Forest is the main land use. The brochure gives conflicting areas, so none is quoted.",
   "physio": "Greater and Lesser Himalaya: deep gorges, glacial valleys, river terraces",
   "page": "At a Glance, Sec. 2.0 to 4.2",
@@ -78,7 +78,7 @@
    2.52,
    100.0
   ],
-  "dwNote": "Year not stated; the post-monsoon upper value is given as over 100 m",
+  "dwNote": "From the summary table, which gives no year; the brochure's depth maps are for 2006. The post-monsoon upper value is given as over 100 m",
   "cover": "Forest 2200.56 km²; net sown 550.57 km²",
   "physio": "Doon Valley, piedmont fans, denudational and structural hills",
   "page": "pp. 3 to 10",
@@ -115,7 +115,7 @@
   "soil": "Desert and red desertic soils, sand dunes, saline soils; lithosols and regosols on hills",
   "geology": "Aeolian sand and alluvium; Jodhpur sandstone and Bilara limestone (Marwar Supergroup); Malani igneous suite; Erinpura granite",
   "rain": 374,
-  "rainNote": "1971-2012 mean; 1901-70 normal is 314 mm",
+  "rainNote": "1971-2012 mean on p. 3 (the summary table says 1969-2012); 1901-70 normal is 314 mm",
   "dwPre": [
    0.01,
    82.51
@@ -140,14 +140,14 @@
   "rain": 963,
   "rainNote": "Average annual; 1901-70 normal is 966 mm",
   "dwPre": [
-   1.75,
-   31.8
+   1.8,
+   32.6
   ],
   "dwPost": [
-   1.4,
-   31.5
+   1.21,
+   32.11
   ],
-  "dwNote": "2007",
+  "dwNote": "2008",
   "cover": "Forest 130.82 km² (about 5%)",
   "physio": "Ganga alluvial plain with river terraces and active flood plains",
   "page": "pp. 3 to 12",
