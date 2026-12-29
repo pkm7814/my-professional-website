@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com https://nominatim.openstreetmap.org https://script.google.com https://script.googleusercontent.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Reinforced Soil Slope Design · Pavan Kumar Meena</title>
+<meta name="description" content="Free online tool to design a geosynthetic-reinforced soil slope in India, with static, earthquake and liquefaction checks based on Indian Standards, and a PDF report.">
+<link rel="canonical" href="https://pkm7814.github.io/my-professional-website/slope-design/">
+<meta property="og:title" content="Reinforced Soil Slope Design">
+<meta property="og:description" content="Factors of safety, failure planes, geogrid length and cost for a reinforced soil slope, based on Indian Standards.">
+<meta name="theme-color" content="#1d4e89">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="css/app.css">
+<script src="js/shell.js"></script>
+</head>
+<body>
+<div class="sitebar"><div class="wrap"><a class="brand" href="../"><span class="mark" aria-hidden="true">PKM</span><span>Pavan Kumar Meena</span></a><nav aria-label="Website"><a href="../research/">Research</a><a href="../contact/">Contact</a><button id="theme" type="button" aria-label="Switch between light and dark theme" title="Light / dark">◐</button></nav></div></div>
+<div id="app"><header class="top"><div class="wrap"><h1>Reinforced Soil Slope Design</h1><p>Loading map and code data…</p></div></header></div>
+<noscript><p class="wrap">This tool needs JavaScript. Please switch it on in your browser and reload the page.</p></noscript>
+<script src="lib/react.production.min.js"></script>
+<script src="lib/react-dom.production.min.js"></script>
+<script src="lib/htm.min.js"></script>
+<script src="lib/leaflet.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script src="lib/jspdf.umd.min.js" defer></script>
+<script src="js/config.js"></script>
+<script src="js/collector.js"></script>
+<script src="js/reco.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/site.js"></script>
+<script src="js/liq.js"></script>
+<script src="js/stab.js"></script>
+<script src="js/adapters.js"></script>
+<script src="js/map.js"></script>
+<script src="js/fonts.js" defer></script>
+<script src="js/report.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

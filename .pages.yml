@@ -138,6 +138,18 @@ components:
                 label: Style
                 type: select
                 options: { values: [primary, secondary] }
+      - name: online_tool
+        label: Online tool (large box with picture and button)
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: label, label: "Small label", type: string }
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: points, label: "Bullet points", type: string, list: true }
+          - { name: button, label: "Button text", type: string }
+          - { name: url, label: "Link (e.g. /slope-design/)", type: string }
+          - { name: image, label: Picture, type: image, options: { media: images } }
+          - { name: note, label: "Small note at the end", type: string }
       - name: contact_form
         label: Contact form
         fields:
@@ -199,6 +211,14 @@ content:
         fields:
           - { name: label, label: "Menu text", type: string }
           - { name: url, label: "Page address (e.g. /about/)", type: string }
+
+  - name: slope_tool
+    label: "Slope design tool — private sheet"
+    type: file
+    path: data/slope_tool.yaml
+    format: yaml
+    fields:
+      - { name: sheet_address, label: "Google web app address (ends in /exec). Visitors' email and phone go to your private sheet through it. Empty = report downloads closed.", type: string }
 
   - name: pages
     label: Pages

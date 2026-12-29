@@ -438,6 +438,24 @@ def asset(value) -> str:
     return "/" + v.lstrip("/")
 
 
+COLLECTOR_URL = re.compile(r"https://script\.google\.com/macros/s/[\w-]+/exec")
+
+
+def write_collector(out_dir: Path) -> str:
+    """Tell the slope design tool where to send visitor e-mail and phone (the owner's private sheet).
+
+    The address can only add rows; it never returns saved details. With no valid address,
+    the tool keeps report downloads closed instead of collecting details it cannot save.
+    """
+    url = str((load_yaml(ROOT / "data" / "slope_tool.yaml", {}) or {}).get("sheet_address") or "").strip()
+    if url and not COLLECTOR_URL.fullmatch(url):
+        print("warning: data/slope_tool.yaml: sheet_address is not a Google web app address ending in /exec; ignored")
+        url = ""
+    (out_dir / "slope-design" / "js" / "collector.js").write_text(
+        f"window.REPORT_COLLECTOR = {json.dumps(url)};\n", encoding="utf-8")
+    return url
+
+
 def youtube_id(value) -> str:
     v = str(value or "").strip()
     m = re.search(r"(?:youtu\.be/|v=|embed/|shorts/)([\w-]{6,})", v)
@@ -524,8 +542,9 @@ def build(include_drafts=False, strict=False) -> Path:
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "static", OUT)
     (OUT / ".nojekyll").write_text("")
+    write_collector(OUT)
 
-    pages_written = []
+    pages_written = ["/slope-design/"]  # stand-alone app in static/slope-design/
 
     def write(url: str, template: str, needs_python=False, **ctx):
         dest = OUT / url.strip("/") / "index.html" if url != "/404.html" else OUT / "404.html"

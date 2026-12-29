@@ -11,6 +11,7 @@ is tested and goes live in about a minute.
 | Photos, videos, PDFs               | `static/img`, `static/video`, `static/docs` |
 | Data plots on pages                | `content/plots/<name>.yaml` + `[[plot:name]]` |
 | Interactive calculators            | `tools/<slug>/tool.yaml` + `model.py` (+ `notes.md`) |
+| Slope design tool (stand-alone app)  | `static/slope-design/`; visitor sheet address in `data/slope_tool.yaml` (admin editor) |
 
 Shortcodes usable in any page: `[[figure:img/x.jpg|caption]]`, `[[youtube:ID|caption]]`,
 `[[video:video/x.mp4|caption]]`, `[[pdf:docs/x.pdf|label]]`, `[[plot:name|caption]]`, `[[tool:slug]]`.

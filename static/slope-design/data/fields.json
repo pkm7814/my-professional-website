@@ -1,0 +1,1795 @@
+[
+ {
+  "id": "geo",
+  "title": "Slope geometry and terrain",
+  "fields": [
+   {
+    "id": "H",
+    "label": "Slope height H",
+    "unit": "m",
+    "type": "num",
+    "min": 1,
+    "max": 100,
+    "step": "any",
+    "req": 1
+   },
+   {
+    "id": "beta",
+    "label": "Face angle β",
+    "unit": "°",
+    "type": "num",
+    "min": 10,
+    "max": 89,
+    "step": "any",
+    "req": 1,
+    "src": "IS18591"
+   },
+   {
+    "id": "i",
+    "label": "Back slope angle i",
+    "unit": "°",
+    "type": "num",
+    "min": 0,
+    "max": 60,
+    "step": "any",
+    "req": 1,
+    "help": "Ground slope above the crest. Enter 0 for a level road top."
+   },
+   {
+    "id": "toe",
+    "label": "Ground in front of toe",
+    "type": "sel",
+    "opts": [
+     [
+      "level",
+      "Level"
+     ],
+     [
+      "3",
+      "Falls at 3H:1V"
+     ],
+     [
+      "2",
+      "Falls at 2H:1V"
+     ],
+     [
+      "1.5",
+      "Falls at 1.5H:1V"
+     ]
+    ]
+   },
+   {
+    "id": "D",
+    "label": "Toe embedment depth",
+    "unit": "m",
+    "type": "num",
+    "min": 0,
+    "max": 10,
+    "step": "any",
+    "src": "IS18591"
+   },
+   {
+    "id": "bench",
+    "label": "Benches or berms",
+    "type": "sel",
+    "opts": [
+     [
+      "none",
+      "None"
+     ],
+     [
+      "berms",
+      "Intermediate berms"
+     ]
+    ]
+   },
+   {
+    "id": "bH",
+    "label": "Vertical interval between berms",
+    "unit": "m",
+    "type": "num",
+    "min": 2,
+    "max": 20,
+    "step": "any",
+    "req": 1,
+    "show": {
+     "bench": [
+      "berms"
+     ]
+    }
+   },
+   {
+    "id": "bW",
+    "label": "Berm width",
+    "unit": "m",
+    "type": "num",
+    "min": 0.5,
+    "max": 10,
+    "step": "any",
+    "req": 1,
+    "show": {
+     "bench": [
+      "berms"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "soil",
+  "title": "Soil properties",
+  "fields": [
+   {
+    "id": "bf_h",
+    "type": "head",
+    "label": "Reinforced fill",
+    "help": "Compacted soil between the reinforcement layers."
+   },
+   {
+    "id": "bf_cls",
+    "label": "Soil group",
+    "type": "sel",
+    "opts": [
+     [
+      "GW",
+      "GW: well-graded gravel"
+     ],
+     [
+      "GP",
+      "GP: poorly graded gravel"
+     ],
+     [
+      "GM",
+      "GM: silty gravel"
+     ],
+     [
+      "GC",
+      "GC: clayey gravel"
+     ],
+     [
+      "SW",
+      "SW: well-graded sand"
+     ],
+     [
+      "SP",
+      "SP: poorly graded sand"
+     ],
+     [
+      "SM",
+      "SM: silty sand"
+     ],
+     [
+      "SC",
+      "SC: clayey sand"
+     ],
+     [
+      "ML",
+      "ML: silt, low"
+     ],
+     [
+      "CL",
+      "CL: clay, low"
+     ],
+     [
+      "OL",
+      "OL: organic, low"
+     ],
+     [
+      "MI",
+      "MI: silt, medium"
+     ],
+     [
+      "CI",
+      "CI: clay, medium"
+     ],
+     [
+      "OI",
+      "OI: organic, medium"
+     ],
+     [
+      "MH",
+      "MH: silt, high"
+     ],
+     [
+      "CH",
+      "CH: clay, high"
+     ],
+     [
+      "OH",
+      "OH: organic, high"
+     ],
+     [
+      "Pt",
+      "Pt: peat"
+     ]
+    ],
+    "req": 1,
+    "src": "IS1498",
+    "full": "Reinforced fill soil group"
+   },
+   {
+    "id": "bf_g",
+    "label": "Bulk unit weight γ",
+    "unit": "kN/m³",
+    "type": "num",
+    "min": 10,
+    "max": 26,
+    "step": "any",
+    "req": 1,
+    "src": "IS2720",
+    "full": "Reinforced fill γ"
+   },
+   {
+    "id": "bf_gs",
+    "label": "Saturated unit weight γsat",
+    "unit": "kN/m³",
+    "type": "num",
+    "min": 12,
+    "max": 27,
+    "step": "any",
+    "req": 1,
+    "src": "IS2720",
+    "full": "Reinforced fill γsat"
+   },
+   {
+    "id": "bf_c",
+    "label": "Cohesion c",
+    "unit": "kPa",
+    "type": "num",
+    "min": 0,
+    "max": 300,
+    "step": "any",
+    "req": 1,
+    "src": "IS2720",
+    "full": "Reinforced fill c"
+   },
+   {
+    "id": "bf_phi",
+    "label": "Friction angle φ",
+    "unit": "°",
+    "type": "num",
+    "min": 0,
+    "max": 50,
+    "step": "any",
+    "req": 1,
+    "src": "IS2720",
+    "full": "Reinforced fill φ"
+   },
+   {
+    "id": "bf_pi",
+    "label": "Plasticity index",
+    "unit": "%",
+    "type": "num",
+    "min": 0,
+    "max": 100,
+    "step": "any",
+    "src": "IS2720",
+    "full": "Reinforced fill plasticity index"
+   },
+   {
+    "id": "bf_fines",
+    "label": "Passing 75 µm",
+    "unit": "%",
+    "type": "num",
+    "min": 0,
+    "max": 100,
+    "step": "any",
+    "src": "IS18591",
+    "full": "Reinforced fill passing 75 µm"
+   },
+   {
+    "id": "rt_h",
+    "type": "head",
+    "label": "Retained soil",
+    "help": "Natural ground or fill behind the reinforced zone."
+   },
+   {
+    "id": "rt_cls",
+    "label": "Soil group",
+    "type": "sel",
+    "opts": [
+     [
+      "GW",
+      "GW: well-graded gravel"
+     ],
+     [
+      "GP",
+      "GP: poorly graded gravel"
+     ],
+     [
+      "GM",
+      "GM: silty gravel"
+     ],
+     [
+      "GC",
+      "GC: clayey gravel"
+     ],
+     [
+      "SW",
+      "SW: well-graded sand"
+     ],
+     [
+      "SP",
+      "SP: poorly graded sand"
+     ],
+     [
+      "SM",
+      "SM: silty sand"
+     ],
+     [
+      "SC",
+      "SC: clayey sand"
+     ],
+     [
+      "ML",
+      "ML: silt, low"
+     ],
+     [
+      "CL",
+      "CL: clay, low"
+     ],
+     [
+      "OL",
+      "OL: organic, low"
+     ],
+     [
+      "MI",
+      "MI: silt, medium"
+     ],
+     [
+      "CI",
+      "CI: clay, medium"
+     ],
+     [
+      "OI",
+      "OI: organic, medium"
+     ],
+     [
+      "MH",
+      "MH: silt, high"
+     ],
+     [
+      "CH",
+      "CH: clay, high"
+     ],
+     [
+      "OH",
+      "OH: organic, high"
+     ],
+     [
+      "Pt",
+      "Pt: peat"
+     ]
+    ],
+    "req": 1,
+    "src": "IS1498",
+    "full": "Retained soil soil group"
+   },
+   {
+    "id": "rt_g",
+    "label": "Bulk unit weight γ",
+    "unit": "kN/m³",
+    "type": "num",
+    "min": 10,
+    "max": 26,
+    "step": "any",
+    "req": 1,
+    "src": "IS2720",
+    "full": "Retained soil γ"
+   },
+   {
+    "id": "rt_gs",
+    "label": "Saturated unit weight γsat",
+    "unit": "kN/m³",
+    "type": "num",
+    "min": 12,
+    "max": 27,
+    "step": "any",
+    "req": 1,
+    "src": "IS2720",
+    "full": "Retained soil γsat"
+   },
+   {
+    "id": "rt_c",
+    "label": "Cohesion c",
+    "unit": "kPa",
+    "type": "num",
+    "min": 0,
+    "max": 300,
+    "step": "any",
+    "req": 1,
+    "src": "IS2720",
+    "full": "Retained soil c"
+   },
+   {
+    "id": "rt_phi",
+    "label": "Friction angle φ",
+    "unit": "°",
+    "type": "num",
+    "min": 0,
+    "max": 50,
+    "step": "any",
+    "req": 1,
+    "src": "IS2720",
+    "full": "Retained soil φ"
+   },
+   {
+    "id": "rt_pi",
+    "label": "Plasticity index",
+    "unit": "%",
+    "type": "num",
+    "min": 0,
+    "max": 100,
+    "step": "any",
+    "src": "IS2720",
+    "full": "Retained soil plasticity index"
+   },
+   {
+    "id": "fn_h",
+    "type": "head",
+    "label": "Foundation soil",
+    "help": "Ground below the slope."
+   },
+   {
+    "id": "fn_cls",
+    "label": "Soil group",
+    "type": "sel",
+    "opts": [
+     [
+      "GW",
+      "GW: well-graded gravel"
+     ],
+     [
+      "GP",
+      "GP: poorly graded gravel"
+     ],
+     [
+      "GM",
+      "GM: silty gravel"
+     ],
+     [
+      "GC",
+      "GC: clayey gravel"
+     ],
+     [
+      "SW",
+      "SW: well-graded sand"
+     ],
+     [
+      "SP",
+      "SP: poorly graded sand"
+     ],
+     [
+      "SM",
+      "SM: silty sand"
+     ],
+     [
+      "SC",
+      "SC: clayey sand"
+     ],
+     [
+      "ML",
+      "ML: silt, low"
+     ],
+     [
+      "CL",
+      "CL: clay, low"
+     ],
+     [
+      "OL",
+      "OL: organic, low"
+     ],
+     [
+      "MI",
+      "MI: silt, medium"
+     ],
+     [
+      "CI",
+      "CI: clay, medium"
+     ],
+     [
+      "OI",
+      "OI: organic, medium"
+     ],
+     [
+      "MH",
+      "MH: silt, high"
+     ],
+     [
+      "CH",
+      "CH: clay, high"
+     ],
+     [
+      "OH",
+      "OH: organic, high"
+     ],
+     [
+      "Pt",
+      "Pt: peat"
+     ]
+    ],
+    "req": 1,
+    "src": "IS1498",
+    "full": "Foundation soil soil group"
+   },
+   {
+    "id": "fn_g",
+    "label": "Bulk unit weight γ",
+    "unit": "kN/m³",
+    "type": "num",
+    "min": 10,
+    "max": 26,
+    "step": "any",
+    "req": 1,
+    "src": "IS2720",
+    "full": "Foundation soil γ"
+   },
+   {
+    "id": "fn_gs",
+    "label": "Saturated unit weight γsat",
+    "unit": "kN/m³",
+    "type": "num",
+    "min": 12,
+    "max": 27,
+    "step": "any",
+    "req": 1,
+    "src": "IS2720",
+    "full": "Foundation soil γsat"
+   },
+   {
+    "id": "fn_c",
+    "label": "Cohesion c",
+    "unit": "kPa",
+    "type": "num",
+    "min": 0,
+    "max": 300,
+    "step": "any",
+    "req": 1,
+    "src": "IS2720",
+    "full": "Foundation soil c"
+   },
+   {
+    "id": "fn_phi",
+    "label": "Friction angle φ",
+    "unit": "°",
+    "type": "num",
+    "min": 0,
+    "max": 50,
+    "step": "any",
+    "req": 1,
+    "src": "IS2720",
+    "full": "Foundation soil φ"
+   },
+   {
+    "id": "fn_pi",
+    "label": "Plasticity index",
+    "unit": "%",
+    "type": "num",
+    "min": 0,
+    "max": 100,
+    "step": "any",
+    "src": "IS2720",
+    "full": "Foundation soil plasticity index"
+   },
+   {
+    "id": "fn_N",
+    "label": "Corrected SPT N",
+    "unit": "",
+    "type": "num",
+    "min": 0,
+    "max": 100,
+    "step": "any",
+    "src": "IS18591",
+    "help": "For the liquefaction screen.",
+    "full": "Foundation soil N"
+   },
+   {
+    "id": "rep_h",
+    "type": "head",
+    "label": "Test record",
+    "help": ""
+   },
+   {
+    "id": "test",
+    "label": "Strength test used",
+    "type": "sel",
+    "opts": [
+     [
+      "ds",
+      "Direct shear, IS 2720 Part 13"
+     ],
+     [
+      "cu",
+      "Triaxial CU with pore pressure, IS 2720 Part 12"
+     ],
+     [
+      "uu",
+      "Triaxial UU, IS 2720 Part 11"
+     ],
+     [
+      "none",
+      "Not tested yet"
+     ]
+    ],
+    "src": "IS2720",
+    "req": 1
+   },
+   {
+    "id": "rep",
+    "label": "Laboratory report number",
+    "type": "text"
+   }
+  ]
+ },
+ {
+  "id": "water",
+  "title": "Groundwater and drainage",
+  "fields": [
+   {
+    "id": "wcond",
+    "label": "Water condition",
+    "type": "sel",
+    "opts": [
+     [
+      "dry",
+      "Dry"
+     ],
+     [
+      "ru",
+      "Pore pressure ratio ru"
+     ],
+     [
+      "seep",
+      "Seasonal seepage"
+     ],
+     [
+      "sub",
+      "Partially submerged"
+     ],
+     [
+      "drawdown",
+      "Rapid drawdown"
+     ]
+    ]
+   },
+   {
+    "id": "dw",
+    "label": "Water table depth dw",
+    "unit": "m",
+    "type": "num",
+    "min": 0,
+    "max": 200,
+    "step": "any",
+    "help": "Below ground level at the crest.",
+    "req": 1
+   },
+   {
+    "id": "ru",
+    "label": "Pore pressure ratio ru",
+    "unit": "",
+    "type": "num",
+    "min": 0,
+    "max": 0.8,
+    "step": "any",
+    "req": 1,
+    "show": {
+     "wcond": [
+      "ru"
+     ]
+    }
+   },
+   {
+    "id": "hwl",
+    "label": "Water level at the face",
+    "unit": "m above toe",
+    "type": "num",
+    "min": 0,
+    "max": 100,
+    "step": "any",
+    "req": 1,
+    "show": {
+     "wcond": [
+      "sub",
+      "drawdown"
+     ]
+    }
+   },
+   {
+    "id": "lwl",
+    "label": "Level after drawdown",
+    "unit": "m above toe",
+    "type": "num",
+    "min": 0,
+    "max": 100,
+    "step": "any",
+    "req": 1,
+    "show": {
+     "wcond": [
+      "drawdown"
+     ]
+    }
+   },
+   {
+    "id": "gw",
+    "label": "Unit weight of water",
+    "unit": "kN/m³",
+    "type": "num",
+    "min": 9.5,
+    "max": 10.5,
+    "step": "any",
+    "src": "PHYS"
+   },
+   {
+    "id": "drainOn",
+    "label": "Drainage design",
+    "type": "sel",
+    "opts": [
+     [
+      "yes",
+      "Design with drains"
+     ],
+     [
+      "no",
+      "Design without drains"
+     ]
+    ],
+    "src": "IS18591"
+   },
+   {
+    "id": "drains",
+    "label": "Drains to include",
+    "type": "multi",
+    "show": {
+     "drainOn": [
+      "yes"
+     ]
+    },
+    "src": "IS16362",
+    "opts": [
+     [
+      "chimney",
+      "Chimney drain"
+     ],
+     [
+      "basal",
+      "Basal drainage blanket"
+     ],
+     [
+      "pipe",
+      "Perforated pipes"
+     ],
+     [
+      "comp",
+      "Geocomposite drain"
+     ],
+     [
+      "surface",
+      "Crest and berm drains"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "reinf",
+  "title": "Reinforcement and facing",
+  "fields": [
+   {
+    "id": "rtype",
+    "label": "Reinforcement",
+    "type": "sel",
+    "opts": [
+     [
+      "ggu",
+      "Geogrid, uniaxial"
+     ],
+     [
+      "ggb",
+      "Geogrid, biaxial"
+     ],
+     [
+      "wgt",
+      "Geotextile, woven"
+     ],
+     [
+      "ngt",
+      "Reinforced non-woven composite"
+     ],
+     [
+      "strip",
+      "Steel strip"
+     ],
+     [
+      "mesh",
+      "Steel mesh"
+     ]
+    ],
+    "src": "IS17373"
+   },
+   {
+    "id": "poly",
+    "label": "Polymer",
+    "type": "sel",
+    "opts": [
+     [
+      "PET",
+      "Polyester (PET)"
+     ],
+     [
+      "PP",
+      "Polypropylene (PP)"
+     ],
+     [
+      "HDPE",
+      "Polyethylene (HDPE)"
+     ]
+    ],
+    "show": {
+     "rtype": [
+      "ggu",
+      "ggb",
+      "wgt",
+      "ngt"
+     ]
+    }
+   },
+   {
+    "id": "fsize",
+    "label": "Fill in contact",
+    "type": "sel",
+    "opts": [
+     [
+      "coarse",
+      "Up to 102 mm, D50 near 30 mm"
+     ],
+     [
+      "fine",
+      "Up to 20 mm, D50 near 0.7 mm"
+     ]
+    ],
+    "show": {
+     "rtype": [
+      "ggu",
+      "ggb",
+      "wgt",
+      "ngt"
+     ]
+    },
+    "src": "IS18591"
+   },
+   {
+    "id": "ph",
+    "label": "Soil pH",
+    "type": "sel",
+    "opts": [
+     [
+      "mid",
+      "5 to 8"
+     ],
+     [
+      "ext",
+      "3 to 5, or 8 to 9"
+     ],
+     [
+      "out",
+      "Below 3 or above 9"
+     ]
+    ],
+    "show": {
+     "rtype": [
+      "ggu",
+      "ggb",
+      "wgt",
+      "ngt"
+     ]
+    },
+    "src": "IS18591"
+   },
+   {
+    "id": "Tult",
+    "label": "Ultimate strength Tult",
+    "unit": "kN/m",
+    "type": "num",
+    "min": 5,
+    "max": 1500,
+    "step": "any",
+    "req": 1,
+    "src": "IS16635",
+    "help": "Minimum average roll value from the maker's certificate.",
+    "show": {
+     "rtype": [
+      "ggu",
+      "ggb",
+      "wgt",
+      "ngt"
+     ]
+    }
+   },
+   {
+    "id": "RFcr",
+    "label": "Creep factor RFCR",
+    "unit": "",
+    "type": "num",
+    "min": 1,
+    "max": 8,
+    "step": "any",
+    "req": 1,
+    "src": "IS18591",
+    "show": {
+     "rtype": [
+      "ggu",
+      "ggb",
+      "wgt",
+      "ngt"
+     ]
+    }
+   },
+   {
+    "id": "RFid",
+    "label": "Installation damage RFID",
+    "unit": "",
+    "type": "num",
+    "min": 1,
+    "max": 4,
+    "step": "any",
+    "req": 1,
+    "src": "IS18591",
+    "show": {
+     "rtype": [
+      "ggu",
+      "ggb",
+      "wgt",
+      "ngt"
+     ]
+    }
+   },
+   {
+    "id": "RFd",
+    "label": "Durability factor RFD",
+    "unit": "",
+    "type": "num",
+    "min": 1,
+    "max": 4,
+    "step": "any",
+    "req": 1,
+    "src": "IS18591",
+    "show": {
+     "rtype": [
+      "ggu",
+      "ggb",
+      "wgt",
+      "ngt"
+     ]
+    }
+   },
+   {
+    "id": "RFw",
+    "label": "Weathering factor RFW",
+    "unit": "",
+    "type": "num",
+    "min": 1,
+    "max": 4,
+    "step": "any",
+    "req": 1,
+    "src": "IS18591",
+    "help": "Part of the IS 18591 formula (eq. 4-37). No default could be read, so take it from the product certificate.",
+    "show": {
+     "rtype": [
+      "ggu",
+      "ggb",
+      "wgt",
+      "ngt"
+     ]
+    }
+   },
+   {
+    "id": "Tst",
+    "label": "Allowable tension after corrosion loss",
+    "unit": "kN/m",
+    "type": "num",
+    "min": 5,
+    "max": 1500,
+    "step": "any",
+    "req": 1,
+    "help": "From the steel maker's certificate and the design-life corrosion allowance.",
+    "show": {
+     "rtype": [
+      "strip",
+      "mesh"
+     ]
+    }
+   },
+   {
+    "id": "Sv",
+    "label": "Vertical spacing Sv",
+    "unit": "m",
+    "type": "num",
+    "min": 0.1,
+    "max": 2,
+    "step": "any",
+    "src": "IS18591"
+   },
+   {
+    "id": "L",
+    "label": "Reinforcement length L",
+    "unit": "m",
+    "type": "num",
+    "min": 1,
+    "max": 100,
+    "step": "any",
+    "src": "IS18591"
+   },
+   {
+    "id": "face",
+    "label": "Facing",
+    "type": "sel",
+    "opts": [
+     [
+      "veg",
+      "No facing: erosion mat and turf"
+     ],
+     [
+      "wrap",
+      "Wrap-around with vegetation"
+     ],
+     [
+      "block",
+      "Modular concrete block"
+     ],
+     [
+      "gabion",
+      "Gabion"
+     ],
+     [
+      "mesh",
+      "Steel wire mesh with stone infill"
+     ]
+    ],
+    "src": "IS18591"
+   },
+   {
+    "id": "Lw",
+    "label": "Wrap return length",
+    "unit": "m",
+    "type": "num",
+    "min": 0.3,
+    "max": 5,
+    "step": "any",
+    "req": 1,
+    "src": "IS18591",
+    "show": {
+     "face": [
+      "wrap"
+     ]
+    },
+    "help": "At least 1.2 m into the fill."
+   }
+  ]
+ },
+ {
+  "id": "load",
+  "title": "Loads and seismic",
+  "fields": [
+   {
+    "id": "l_h",
+    "type": "head",
+    "label": "Surcharge",
+    "help": ""
+   },
+   {
+    "id": "qL",
+    "label": "Traffic live load",
+    "unit": "kPa",
+    "type": "num",
+    "min": 0,
+    "max": 200,
+    "step": "any",
+    "src": "IS18591"
+   },
+   {
+    "id": "qD",
+    "label": "Dead load on crest",
+    "unit": "kPa",
+    "type": "num",
+    "min": 0,
+    "max": 500,
+    "step": "any",
+    "req": 1,
+    "help": "Pavement, median and permanent fill. Enter 0 if none."
+   },
+   {
+    "id": "qSeis",
+    "label": "Live-load share with earthquake",
+    "unit": "",
+    "type": "num",
+    "min": 0,
+    "max": 1,
+    "step": "any",
+    "src": "IS18591"
+   },
+   {
+    "id": "ldist",
+    "label": "Extra concentrated load",
+    "type": "sel",
+    "opts": [
+     [
+      "full",
+      "None"
+     ],
+     [
+      "strip",
+      "Strip load"
+     ],
+     [
+      "line",
+      "Line load"
+     ]
+    ]
+   },
+   {
+    "id": "P",
+    "label": "Load value",
+    "unit": "kN/m",
+    "type": "num",
+    "min": 0,
+    "max": 2000,
+    "step": "any",
+    "req": 1,
+    "show": {
+     "ldist": [
+      "strip",
+      "line"
+     ]
+    }
+   },
+   {
+    "id": "Px",
+    "label": "Distance from crest edge",
+    "unit": "m",
+    "type": "num",
+    "min": 0,
+    "max": 100,
+    "step": "any",
+    "req": 1,
+    "show": {
+     "ldist": [
+      "strip",
+      "line"
+     ]
+    }
+   },
+   {
+    "id": "Pb",
+    "label": "Strip width",
+    "unit": "m",
+    "type": "num",
+    "min": 0.1,
+    "max": 30,
+    "step": "any",
+    "req": 1,
+    "show": {
+     "ldist": [
+      "strip"
+     ]
+    }
+   },
+   {
+    "id": "s_h",
+    "type": "head",
+    "label": "Earthquake",
+    "help": ""
+   },
+   {
+    "id": "zone",
+    "label": "Seismic zone",
+    "type": "sel",
+    "opts": [
+     [
+      "II",
+      "Zone II, Z = 0.10"
+     ],
+     [
+      "III",
+      "Zone III, Z = 0.16"
+     ],
+     [
+      "IV",
+      "Zone IV, Z = 0.24"
+     ],
+     [
+      "V",
+      "Zone V, Z = 0.36"
+     ]
+    ],
+    "req": 1,
+    "src": "IS1893_1"
+   },
+   {
+    "id": "smethod",
+    "label": "Horizontal coefficient from",
+    "type": "sel",
+    "opts": [
+     [
+      "is18591",
+      "IS 18591, slopes: Z/2"
+     ],
+     [
+      "is1893",
+      "IS 1893 spectrum: Ah"
+     ],
+     [
+      "custom",
+      "Enter kh and kv"
+     ]
+    ],
+    "src": "IS18591"
+   },
+   {
+    "id": "I",
+    "label": "Importance factor I",
+    "unit": "",
+    "type": "num",
+    "min": 1,
+    "max": 1.5,
+    "step": "any",
+    "src": "IS1893_1",
+    "show": {
+     "smethod": [
+      "is1893"
+     ]
+    }
+   },
+   {
+    "id": "Rr",
+    "label": "Response reduction R",
+    "unit": "",
+    "type": "num",
+    "min": 1,
+    "max": 5,
+    "step": "any",
+    "src": "IS1893_1",
+    "show": {
+     "smethod": [
+      "is1893"
+     ]
+    }
+   },
+   {
+    "id": "Sag",
+    "label": "Spectral ratio Sa/g",
+    "type": "sel",
+    "opts": [
+     [
+      "2.5",
+      "2.5, flat part of spectrum"
+     ],
+     [
+      "1",
+      "1.0, rigid (zero period)"
+     ]
+    ],
+    "src": "IS1893_1",
+    "show": {
+     "smethod": [
+      "is1893"
+     ]
+    }
+   },
+   {
+    "id": "khc",
+    "label": "Coefficient kh",
+    "unit": "",
+    "type": "num",
+    "min": 0,
+    "max": 0.6,
+    "step": "any",
+    "req": 1,
+    "show": {
+     "smethod": [
+      "custom"
+     ]
+    }
+   },
+   {
+    "id": "useKv",
+    "label": "Vertical component",
+    "type": "sel",
+    "opts": [
+     [
+      "yes",
+      "Include, both directions"
+     ],
+     [
+      "no",
+      "Leave out"
+     ]
+    ],
+    "src": "IS1893_3"
+   },
+   {
+    "id": "kvr",
+    "label": "Ratio kv / kh",
+    "unit": "",
+    "type": "num",
+    "min": 0,
+    "max": 1,
+    "step": "any",
+    "src": "IS1893_3",
+    "show": {
+     "useKv": [
+      "yes"
+     ],
+     "smethod": [
+      "is18591",
+      "is1893"
+     ]
+    }
+   },
+   {
+    "id": "kvc",
+    "label": "Coefficient kv",
+    "unit": "",
+    "type": "num",
+    "min": 0,
+    "max": 0.4,
+    "step": "any",
+    "req": 1,
+    "show": {
+     "useKv": [
+      "yes"
+     ],
+     "smethod": [
+      "custom"
+     ]
+    }
+   },
+   {
+    "id": "k_h",
+    "type": "head",
+    "label": "Design category and method",
+    "help": "Sets how much investigation and analysis this design needs."
+   },
+   {
+    "id": "cat",
+    "label": "Geotechnical category",
+    "type": "sel",
+    "opts": [
+     [
+      "A",
+      "Category A: standard investigation"
+     ],
+     [
+      "B",
+      "Category B: additional investigation"
+     ]
+    ],
+    "src": "IS18591"
+   },
+   {
+    "id": "imp",
+    "label": "Important slope",
+    "type": "sel",
+    "opts": [
+     [
+      "yes",
+      "Yes: lifeline or high consequence"
+     ],
+     [
+      "no",
+      "No"
+     ]
+    ],
+    "src": "IS18591"
+   },
+   {
+    "id": "adv",
+    "label": "Advanced seismic method",
+    "type": "sel",
+    "opts": [
+     [
+      "none",
+      "None, pseudo-static only"
+     ],
+     [
+      "newmark",
+      "Newmark sliding-block displacement"
+     ],
+     [
+      "mpd",
+      "Modified pseudo-dynamic"
+     ],
+     [
+      "fem",
+      "Dynamic finite element"
+     ]
+    ],
+    "src": "IS18591"
+   },
+   {
+    "id": "bhd",
+    "label": "Borehole depth",
+    "unit": "m",
+    "type": "num",
+    "min": 1,
+    "max": 100,
+    "step": "any",
+    "src": "IS18591"
+   },
+   {
+    "id": "inv",
+    "label": "Investigation to provide",
+    "type": "multi",
+    "src": "IS18591",
+    "opts": [
+     [
+      "bh",
+      "Boreholes with SPT"
+     ],
+     [
+      "geo",
+      "Geophysical survey"
+     ],
+     [
+      "cu",
+      "Triaxial CU tests"
+     ],
+     [
+      "pz",
+      "Piezometers"
+     ],
+     [
+      "fx",
+      "Pull-out and interface tests"
+     ],
+     [
+      "mon",
+      "Construction monitoring"
+     ]
+    ]
+   },
+   {
+    "id": "t_h",
+    "type": "head",
+    "label": "Tension crack",
+    "help": "Forms in retained soil that has cohesion."
+   },
+   {
+    "id": "tc",
+    "label": "Tension crack",
+    "type": "sel",
+    "opts": [
+     [
+      "no",
+      "Leave out"
+     ],
+     [
+      "auto",
+      "Depth from c and φ"
+     ],
+     [
+      "manual",
+      "Enter depth"
+     ]
+    ],
+    "src": "JUDGE"
+   },
+   {
+    "id": "zcm",
+    "label": "Crack depth",
+    "unit": "m",
+    "type": "num",
+    "min": 0,
+    "max": 20,
+    "step": "any",
+    "req": 1,
+    "show": {
+     "tc": [
+      "manual"
+     ]
+    }
+   },
+   {
+    "id": "tcw",
+    "label": "Crack filled with water",
+    "type": "sel",
+    "opts": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "yes",
+      "Yes"
+     ]
+    ],
+    "src": "JUDGE",
+    "show": {
+     "tc": [
+      "auto",
+      "manual"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "resp",
+  "title": "Site response",
+  "page": 3,
+  "fields": [
+   {
+    "id": "sdw",
+    "label": "Water table depth at the borehole",
+    "unit": "m",
+    "type": "num",
+    "min": 0,
+    "max": 100,
+    "step": "any",
+    "src": "USER",
+    "help": "Below ground level where the borehole was drilled. Use the monsoon level."
+   },
+   {
+    "id": "Mw",
+    "label": "Design earthquake magnitude Mw",
+    "unit": "",
+    "type": "num",
+    "min": 5,
+    "max": 9,
+    "step": "any",
+    "src": "IS1893_F"
+   },
+   {
+    "id": "pga",
+    "label": "Surface PGA from a site-specific study",
+    "unit": "g",
+    "type": "num",
+    "min": 0.02,
+    "max": 1.5,
+    "step": "any",
+    "src": "IS1893_F",
+    "help": "Optional. From a ground response report. Leave blank to use the zone factor."
+   },
+   {
+    "id": "vsf",
+    "label": "Shear wave velocity of the fill",
+    "unit": "m/s",
+    "type": "num",
+    "min": 50,
+    "max": 1500,
+    "step": "any",
+    "src": "IS5249",
+    "help": "Optional. From a wave propagation test to IS 5249."
+   }
+  ]
+ },
+ {
+  "id": "liq",
+  "title": "Liquefaction",
+  "page": 5,
+  "fields": [
+   {
+    "id": "lmeth",
+    "label": "Test used for the decision",
+    "type": "sel",
+    "opts": [
+     [
+      "low",
+      "Lowest of the tests entered"
+     ],
+     [
+      "spt",
+      "SPT"
+     ],
+     [
+      "cpt",
+      "CPT"
+     ],
+     [
+      "vs",
+      "Shear wave velocity"
+     ]
+    ],
+    "src": "IS1893_F"
+   },
+   {
+    "id": "lsoil",
+    "label": "Soils to assess",
+    "type": "sel",
+    "opts": [
+     [
+      "sand",
+      "Sands and ML silts"
+     ],
+     [
+      "all",
+      "Every layer below water"
+     ]
+    ],
+    "src": "IS1893_F"
+   },
+   {
+    "id": "ldt",
+    "label": "Water table when tested",
+    "unit": "m",
+    "type": "num",
+    "min": 0,
+    "max": 100,
+    "step": "any",
+    "src": "USER",
+    "help": "Used only to correct the readings. The earthquake case uses the design water table."
+   },
+   {
+    "id": "lh1",
+    "type": "head",
+    "label": "SPT equipment (Table 12)",
+    "help": "The hammer must be 63.5 kg falling 762 mm. If not, enter your own C60."
+   },
+   {
+    "id": "ham",
+    "label": "Hammer",
+    "type": "sel",
+    "opts": [
+     [
+      "std",
+      "Standard to IS 2131"
+     ],
+     [
+      "rope",
+      "Donut, rope and pulley: 0.75"
+     ],
+     [
+      "trip",
+      "Donut, trip release: 1.33"
+     ]
+    ],
+    "src": "IS1893_F"
+   },
+   {
+    "id": "samp",
+    "label": "Sampler",
+    "type": "sel",
+    "opts": [
+     [
+      "std",
+      "No room for liners: 1.0"
+     ],
+     [
+      "nl",
+      "Liner room, no liner, loose sand: 1.1"
+     ],
+     [
+      "nd",
+      "Liner room, no liner, dense sand: 1.2"
+     ],
+     [
+      "ll",
+      "Liner used, loose sand: 0.9"
+     ],
+     [
+      "ld",
+      "Liner used, dense sand: 0.8"
+     ]
+    ],
+    "src": "IS1893_F"
+   },
+   {
+    "id": "bdia",
+    "label": "Borehole diameter",
+    "type": "sel",
+    "opts": [
+     [
+      "100",
+      "65 to 115 mm: 1.0"
+     ],
+     [
+      "150",
+      "150 mm: 1.05"
+     ],
+     [
+      "200",
+      "200 mm: 1.15"
+     ]
+    ],
+    "src": "IS1893_F"
+   },
+   {
+    "id": "rodc",
+    "label": "Short rod correction",
+    "type": "sel",
+    "opts": [
+     [
+      "no",
+      "Not applied"
+     ],
+     [
+      "yes",
+      "Apply by depth: 0.75 to 1.0"
+     ]
+    ],
+    "src": "IS1893_F"
+   },
+   {
+    "id": "C60",
+    "label": "SPT energy correction C60",
+    "unit": "",
+    "type": "num",
+    "min": 0.4,
+    "max": 2,
+    "step": "any",
+    "src": "IS1893_F",
+    "help": "Product of the factors above. Type over it if the hammer energy was measured."
+   },
+   {
+    "id": "lh2",
+    "type": "head",
+    "label": "High overburden, Kσ",
+    "help": "Annex F gives f = 0.8 to 0.7 for relative density 40 to 60%, and 0.7 to 0.6 for 60 to 80%."
+   },
+   {
+    "id": "fK",
+    "label": "Exponent f",
+    "unit": "",
+    "type": "num",
+    "min": 0.6,
+    "max": 0.8,
+    "step": "any",
+    "src": "IS1893_F"
+   },
+   {
+    "id": "ksw",
+    "label": "Where Kσ applies",
+    "type": "sel",
+    "opts": [
+     [
+      "15",
+      "From 15 m down only"
+     ],
+     [
+      "100",
+      "Wherever σ′v is over 100 kPa"
+     ]
+    ],
+    "src": "IS1893_F"
+   }
+  ]
+ },
+ {
+  "id": "cost",
+  "title": "Quantity and cost",
+  "page": 4,
+  "fields": [
+   {
+    "id": "rate",
+    "label": "Geogrid rate, supply and laying",
+    "unit": "₹/m²",
+    "type": "num",
+    "min": 1,
+    "max": 20000,
+    "step": "any",
+    "src": "DSR23",
+    "help": "Not a code value. Use your department's current schedule of rates or a quotation."
+   },
+   {
+    "id": "lap",
+    "label": "Extra for overlaps and waste",
+    "unit": "%",
+    "type": "num",
+    "min": 0,
+    "max": 50,
+    "step": "any",
+    "src": "JUDGE"
+   },
+   {
+    "id": "rl",
+    "label": "Length of road or bank",
+    "unit": "m",
+    "type": "num",
+    "min": 1,
+    "max": 1000000,
+    "step": "any",
+    "src": "USER",
+    "help": "Optional, for the total cost."
+   }
+  ]
+ }
+]

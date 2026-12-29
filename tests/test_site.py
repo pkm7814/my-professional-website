@@ -194,6 +194,22 @@ class BuiltSite(unittest.TestCase):
             self.assertIn('id="cf-purpose" name="purpose" type="text"', c, "purpose must be free text")
             self.assertIn("/js/contact.js", c)
 
+    def test_slope_tool(self):
+        tool = self.out / "slope-design"
+        text = (tool / "index.html").read_text(encoding="utf-8")
+        for src in re.findall(r'(?:src|href)="((?:js|lib|css)/[^"]+)"', text):
+            self.assertTrue((tool / src).exists(), f"slope tool file {src} missing")
+        self.assertIn("window.REPORT_COLLECTOR", (tool / "js" / "collector.js").read_text())
+        self.assertIn("/slope-design/", (self.out / "sitemap.xml").read_text())
+
+    def test_slope_tool_calculations(self):
+        import shutil
+        import subprocess
+        if not shutil.which("node"):
+            self.skipTest("node is not installed")
+        r = subprocess.run(["node", str(ROOT / "tests" / "slope-design" / "logic.test.cjs")], capture_output=True, text=True, timeout=300)
+        self.assertEqual(r.returncode, 0, r.stdout[-1500:] + r.stderr[-1500:])
+
     def test_admin_page_hidden_from_search(self):
         a = (self.out / "admin" / "index.html").read_text(encoding="utf-8")
         self.assertIn('name="robots" content="noindex', a)

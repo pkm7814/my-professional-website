@@ -73,6 +73,19 @@
       {% if s.caption %}<figcaption>{{ s.caption }}</figcaption>{% endif %}
     </figure>
 
+  {% elif t == "online_tool" %}
+    <div class="online-tool{% if s.image %} with-image{% endif %}">
+      <div class="ot-body">
+        {% if s.label %}<p class="eyebrow">{{ s.label }}</p>{% endif %}
+        <h3>{{ s.title }}</h3>
+        {% if s.text %}<p>{{ s.text | mdi }}</p>{% endif %}
+        {% if s.points %}<ul>{% for p in s.points %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+        {% if s.url %}<p class="actions"><a class="button primary" href="{{ s.url | asset }}">{{ s.button or "Open the tool" }}</a></p>{% endif %}
+        {% if s.note %}<p class="ot-note">{{ s.note }}</p>{% endif %}
+      </div>
+      {% if s.image %}<a class="ot-image" href="{{ s.url | asset }}" tabindex="-1" aria-hidden="true"><img src="{{ s.image | asset }}" alt="" loading="lazy"></a>{% endif %}
+    </div>
+
   {% elif t == "buttons" %}
     <div class="actions">
       {% for b in s["items"] or [] %}

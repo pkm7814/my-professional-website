@@ -16,6 +16,21 @@ sections:
         text: Fibre and geosynthetic reinforcement of problematic and expansive soils.
       - title: Ground response analysis
         text: Site response and amplification effects on slopes and infrastructure.
+  - type: online_tool
+    heading: Online design tool
+    label: Free to use
+    title: Reinforced Soil Slope Design
+    text: Design a geosynthetic-reinforced soil slope in India in your browser. The checks are based on Indian Standards IS 18591, IS 1893 and IS 7894.
+    points:
+      - Pick the site on a map and enter the soil and slope data
+      - Get static and earthquake factors of safety with the failure planes
+      - Check site response and liquefaction from borehole data
+      - Find the geogrid length, strength, quantity and cost
+      - Download a detailed PDF report
+    button: Open the design tool
+    url: /slope-design/
+    image: /img/slope-design-tool.jpg
+    note: For design study. A qualified engineer must check every result before use.
   - type: text
     heading: Current project — PoDRI
     body: At IIT Mandi I am developing the **Primer on Disaster Resilient Infrastructure (PoDRI)** in international collaboration with the University of Canterbury (New Zealand) and Durham University (United Kingdom).

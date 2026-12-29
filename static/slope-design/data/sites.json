@@ -1,0 +1,157 @@
+{
+ "mandi": {
+  "state": "Himachal Pradesh",
+  "district": "Mandi",
+  "terrain": "hilly",
+  "soil": "Mountainous soil in most blocks; sub-mountainous soil in Seraj and Karsog blocks",
+  "geology": "Shali/Sundernagar, Shimla and Jutogh Groups; Siwalik Group; Dharamsala/Kasauli Formation; Dalhousie/Kullu granite and gneiss; alluvium and terrace deposits",
+  "rain": 1331.5,
+  "rainNote": "Local range 700 to over 2000 mm",
+  "dwPre": [
+   0.86,
+   9.92
+  ],
+  "dwPost": [
+   0.37,
+   5.83
+  ],
+  "dwNote": "Balh valley, May and November 2012. Not representative of hill slopes.",
+  "cover": "Forest 1,75,200 ha; cropped 1,59,200 ha (2008-09)",
+  "physio": "Mountain ranges, hills and valleys, 550 to 3960 m",
+  "page": "pp. 3, 5, 7",
+  "cls": "GM",
+  "clsWhy": "District soil is described as mountainous soil on hill slopes, usually silty gravel. Estimate only."
+ },
+ "shimla": {
+  "state": "Himachal Pradesh",
+  "district": "Shimla",
+  "terrain": "hilly",
+  "soil": "Brown hill soil and alpine humus mountain skeletal soil; sandy loam in valleys",
+  "geology": "Mainly hard Proterozoic rock: Simla, Kullu, Rampur, Jutogh and Vaikrita Groups, Himalayan granite; valley-fill alluvium",
+  "rain": 999.64,
+  "rainNote": "5-year average; about 75% falls June to September",
+  "dwPre": null,
+  "dwPost": null,
+  "dwNote": "No district range given. Springs yield up to about 10 L/s; one 302 m well at Ashwani Khad stood at 1.26 m.",
+  "cover": "Forest 1,30,400 ha; cropped 86,000 ha (2008-09)",
+  "physio": "High structural hills, deep narrow valleys and gorges",
+  "page": "pp. 3 to 9",
+  "cls": "GM",
+  "clsWhy": "District soil is described as skeletal on hill slopes. Estimate only."
+ },
+ "chamoli": {
+  "state": "Uttarakhand",
+  "district": "Chamoli",
+  "terrain": "hilly",
+  "soil": "Very shallow to moderately shallow, excessively drained hill soils (Cryorthents, Udorthents, Eutrochrepts)",
+  "geology": "Garhwal Group (most extensive); Central Crystallines incl. Joshimath Formation; Vaikrita, Jaunsar, Dudatoli Groups; Tethyan sediments",
+  "rain": 1230.8,
+  "rainNote": "Normal annual",
+  "dwPre": [
+   1.02,
+   55.9
+  ],
+  "dwPost": [
+   9.06,
+   60.75
+  ],
+  "dwNote": "Handpump data, year not stated. Springs common.",
+  "cover": "Forest is the main land use. The brochure gives conflicting areas, so none is quoted.",
+  "physio": "Greater and Lesser Himalaya: deep gorges, glacial valleys, river terraces",
+  "page": "At a Glance, Sec. 2.0 to 4.2",
+  "cls": "GM",
+  "clsWhy": "District soil is shallow, stony hill soil. Estimate only."
+ },
+ "dehradun": {
+  "state": "Uttarakhand",
+  "district": "Dehradun",
+  "terrain": "hilly",
+  "soil": "Loamy skeletal to sandy soils (Eutrochrepts, Ustochrepts, Haplustolls, Ustipsamments)",
+  "geology": "Doon Gravels (boulders and pebbles in sandy silty matrix); Siwalik Group; Lesser Himalayan rocks",
+  "rain": 2149.9,
+  "rainNote": "Table 2 normal; other pages give 2073 and 2187 mm",
+  "dwPre": [
+   2.29,
+   71.0
+  ],
+  "dwPost": [
+   2.52,
+   100.0
+  ],
+  "dwNote": "Year not stated; the post-monsoon upper value is given as over 100 m",
+  "cover": "Forest 2200.56 km²; net sown 550.57 km²",
+  "physio": "Doon Valley, piedmont fans, denudational and structural hills",
+  "page": "pp. 3 to 10",
+  "cls": "GM",
+  "clsWhy": "Doon Gravels: boulders and pebbles in sandy silty matrix."
+ },
+ "jaipur": {
+  "state": "Rajasthan",
+  "district": "Jaipur",
+  "terrain": "plain",
+  "soil": "Loamy sand to sandy loam, sandy clay loam, sandy clay, wind-blown sand, river sand",
+  "geology": "Quaternary alluvium; Delhi Supergroup quartzite and schist; Bhilwara Supergroup gneiss",
+  "rain": 565,
+  "rainNote": "1977-2006 average; normal for 1901-71 is 527 mm",
+  "dwPre": [
+   7.08,
+   84.0
+  ],
+  "dwPost": [
+   4.15,
+   82.8
+  ],
+  "dwNote": "May and November 2011",
+  "cover": "Forest 82,239 ha; net sown 6,84,431 ha (2010-11)",
+  "physio": "Alluvial plains, hillocks, pediments, dune fields, ravines",
+  "page": "pp. 4 to 7",
+  "cls": "SM",
+  "clsWhy": "District soil is loamy sand to sandy loam. Estimate only."
+ },
+ "jodhpur": {
+  "state": "Rajasthan",
+  "district": "Jodhpur",
+  "terrain": "plain",
+  "soil": "Desert and red desertic soils, sand dunes, saline soils; lithosols and regosols on hills",
+  "geology": "Aeolian sand and alluvium; Jodhpur sandstone and Bilara limestone (Marwar Supergroup); Malani igneous suite; Erinpura granite",
+  "rain": 374,
+  "rainNote": "1971-2012 mean; 1901-70 normal is 314 mm",
+  "dwPre": [
+   0.01,
+   82.51
+  ],
+  "dwPost": [
+   0.01,
+   114.9
+  ],
+  "dwNote": "2011. Water levels are rising in Jodhpur city.",
+  "cover": "Forest 6,996 ha (0.31%); net sown 60.79%",
+  "physio": "Sand dunes, alluvial plains, ridges and hillocks",
+  "page": "pp. 1 to 8",
+  "cls": "SM",
+  "clsWhy": "District soil is desert sand and dunes, often silty fine sand. Estimate only."
+ },
+ "lucknow": {
+  "state": "Uttar Pradesh",
+  "district": "Lucknow",
+  "terrain": "plain",
+  "soil": "Bhur (silty sand on ridges), Matiyar (clay in low ground), Dumat (loam on level land)",
+  "geology": "Quaternary alluvium: clay, graded sand, kankar and gravel; older and newer alluvium",
+  "rain": 963,
+  "rainNote": "Average annual; 1901-70 normal is 966 mm",
+  "dwPre": [
+   1.75,
+   31.8
+  ],
+  "dwPost": [
+   1.4,
+   31.5
+  ],
+  "dwNote": "2007",
+  "cover": "Forest 130.82 km² (about 5%)",
+  "physio": "Ganga alluvial plain with river terraces and active flood plains",
+  "page": "pp. 3 to 12",
+  "cls": "ML",
+  "clsWhy": "District soil runs from silty sand (Bhur) to loam (Dumat). Matiyar clay occurs in low ground. Estimate only."
+ }
+}

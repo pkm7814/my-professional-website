@@ -1,0 +1,218 @@
+{
+ "IS18591": {
+  "cite": "IS 18591:2024, Geosynthetic Reinforced Soil Structures: Code of Practice (BIS, TXD 30)",
+  "tier": "T2",
+  "url": "https://standards.bis.gov.in/website/standard-details?encryptedId=eyJpdiI6ImJBZndWK2QxeXJVOFBOWE1Ea3NHYnc9PSIsInZhbHVlIjoiaVErUmVIK3lqNG41QXFYdDhjejB0Zz09IiwibWFjIjoiNDUxN2U2NjQxZmRkNTYxYWU3NzViYzRkN2IwYTJkNjBkYTQzODcyYjI0NjM3Yjk2ZTZmMTFhOTJhYTgzYmE3OCIsInRhZyI6IiJ9",
+  "note": "The governing Indian code for reinforced soil slopes (Section 5, cl. 40 to 45). Clause values were read from a reproduced copy; confirm each on your licensed BIS copy."
+ },
+ "IS1893_1": {
+  "cite": "IS 1893 (Part 1):2016, Criteria for Earthquake Resistant Design of Structures, Part 1",
+  "tier": "T2",
+  "url": "https://archive.org/details/gov.in.is.1893.1.2016",
+  "note": "Zone map (Fig. 1), zone factor Z (Table 3), Ah (cl. 6.4.2). In force: the 2025 revision with Zone VI was withdrawn in March 2026."
+ },
+ "IS1893_3": {
+  "cite": "IS 1893 (Part 3):2014, Bridges and Retaining Walls",
+  "tier": "T3",
+  "url": "https://services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails/MjE4NDE=",
+  "note": "Vertical component as 2/3 of horizontal is quoted from a secondary index (cl. 7.4 there), not from the BIS text. Verify before use."
+ },
+ "PIB": {
+  "cite": "Press Information Bureau, Government of India, release PRID 1496241 (2017): towns by seismic zone, prepared by BIS",
+  "tier": "T1",
+  "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1496241",
+  "note": "Issued against IS 1893 (Part 1):2002. Confirm the zone on Fig. 1 and Annex E of the 2016 edition."
+ },
+ "IRC75": {
+  "cite": "IRC:75-2015, Guidelines for the Design of High Embankments (First Revision)",
+  "tier": "T1",
+  "url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.075.2015.pdf",
+  "note": "Live load 24 kN/m² and 50% live load with seismic (cl. 3.3.3, p. 30); factors of safety (Table 3.1, p. 30); tension crack (cl. 3.5.5.2, p. 43)."
+ },
+ "SP102": {
+  "cite": "IRC:SP:102-2014, Guidelines for Design and Construction of Reinforced Soil Walls",
+  "tier": "T1",
+  "url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.102.2014.pdf",
+  "note": "Covers walls with a face of 70° or steeper. Slopes flatter than 70° are outside its scope (Sec. 2). A revision covering slopes was approved by the IRC Council in 2024; obtain it from IRC."
+ },
+ "FHWA43": {
+  "cite": "FHWA-NHI-00-043 (2001), Mechanically Stabilized Earth Walls and Reinforced Soil Slopes",
+  "tier": "T1",
+  "url": "https://rosap.ntl.bts.gov/view/dot/48689/dot_48689_DS1.pdf",
+  "note": "Reduction factors: creep p. 74, durability Table 9 p. 76, installation damage Table 10 p. 77. Used because no Indian tabulated default could be read. Replace with certified product values."
+ },
+ "IS1498": {
+  "cite": "IS 1498:1970, Classification and Identification of Soils for General Engineering Purposes",
+  "tier": "T3",
+  "url": "https://www.services.bis.gov.in/",
+  "note": "Group symbols for the soil dropdown."
+ },
+ "IS2720": {
+  "cite": "IS 2720, Methods of Test for Soils (Part 4 grading, Part 5 limits, Part 8 heavy compaction, Parts 11 and 12 triaxial, Part 13 direct shear)",
+  "tier": "T3",
+  "url": "https://www.services.bis.gov.in/",
+  "note": "Test method to quote in the laboratory report."
+ },
+ "IS17373": {
+  "cite": "IS 17373:2020, Geogrids used in reinforced soil retaining structures: Specification",
+  "tier": "T2",
+  "url": "https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails/MjQ2OTE=",
+  "note": "Product specification for the geogrid. Certification under a Quality Control Order from 1 January 2024."
+ },
+ "IS16635": {
+  "cite": "IS 16635:2026, Geosynthetics: Wide-width tensile test",
+  "tier": "T2",
+  "url": "https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails/MjQ2OTE=",
+  "note": "Test method for the ultimate tensile strength Tult."
+ },
+ "IS16362": {
+  "cite": "IS 16362:2024, Geotextiles for subsurface drainage, separation, stabilization, filtration and erosion control: Specification",
+  "tier": "T1",
+  "url": "https://services.bis.gov.in/tmp/PDDTXD7525076_01102024_0.pdf",
+  "note": "Use for the filter and drainage geotextile. It is not a slope design code."
+ },
+ "IS14458": {
+  "cite": "IS 14458, Retaining Wall for Hill Area: Guidelines",
+  "tier": "T3",
+  "url": "https://www.services.bis.gov.in/",
+  "note": "Selection and design of hill-road walls. Listed for hilly sites; its clauses have not been read for this tool."
+ },
+ "IS14680": {
+  "cite": "IS 14680:1999, Landslide Control: Guidelines",
+  "tier": "T3",
+  "url": "https://www.services.bis.gov.in/",
+  "note": "Listed for hilly sites; its clauses have not been read for this tool."
+ },
+ "UFC": {
+  "cite": "UFC 3-220-01N, Soils and Foundations, Table 8-3.1: typical engineering properties of compacted materials (US Navy, from NAVFAC DM 7)",
+  "tier": "T2",
+  "url": "https://buildingcriteria1.tpub.com/ufc_3_220_01n/ufc_3_220_01n0083.htm",
+  "note": "Unit weight, moisture, cohesion and friction by soil group. No Indian table of this kind could be read. For suggestions only; test the soil."
+ },
+ "PIN": {
+  "cite": "All India Pincode Directory, Department of Posts, through data.gov.in (copy: dropdevrahul/pincodes-india)",
+  "tier": "T2",
+  "url": "https://github.com/dropdevrahul/pincodes-india",
+  "note": "Post office positions, used to find places. Offices whose position falls outside their own state were removed. A post office can be several km from the site."
+ },
+ "RANKINE": {
+  "cite": "Rankine active state, c-φ soil: zc = 2c / (γ √Ka), Ka = tan²(45° − φ/2)",
+  "tier": "T3",
+  "url": "",
+  "note": "Classical closed form found in standard soil mechanics texts."
+ },
+ "PHYS": {
+  "cite": "Unit weight of water, 9.81 kN/m³",
+  "tier": "T1",
+  "url": "",
+  "note": "Physical constant."
+ },
+ "COPDEM": {
+  "cite": "Copernicus DEM GLO-90 through the Open-Meteo Elevation API",
+  "tier": "T1",
+  "url": "https://open-meteo.com/en/docs/elevation-api",
+  "note": "90 m surface model. Use for siting only; take design levels from survey."
+ },
+ "GOOGLE": {
+  "cite": "Google Maps Elevation Service",
+  "tier": "T1",
+  "url": "https://developers.google.com/maps/documentation/javascript/elevation",
+  "note": "Use for siting only; take design levels from survey."
+ },
+ "VILL": {
+  "cite": "Sub-district and village names: indian-cities-and-villages dataset (Census 2011 era)",
+  "tier": "T2",
+  "url": "https://github.com/pranshumaheshwari/indian-cities-and-villages",
+  "note": "Names only. Districts formed after 2011 may have no list."
+ },
+ "DIST": {
+  "cite": "District boundaries: india-maps-data, curated from public sources",
+  "tier": "T2",
+  "url": "https://github.com/udit-001/india-maps-data",
+  "note": "Generalised, for navigation only. Not a Survey of India boundary."
+ },
+ "JUDGE": {
+  "cite": "Engineering judgement written into this tool",
+  "tier": "T3",
+  "url": "",
+  "note": "No clause or table was found for this value. Review it, and replace it with your department's practice where one exists."
+ },
+ "IS1893_F": {
+  "cite": "IS 1893 (Part 1):2016, Annex F: simplified procedure for liquefaction potential, with cl. 6.3.5, 6.4.2, 6.4.5, 6.4.7 and Table 4",
+  "tier": "T2",
+  "url": "https://archive.org/details/gov.in.is.1893.1.2016",
+  "note": "Read from scanned and web copies in which some symbols are damaged. The equations were matched against IIT Gandhinagar's draft revision and solved examples (IITGN-WB-EQ02, EQ03). The shear wave velocity equation and the hammer weight factor are the least readable. Amendment 2 (2020) changes only the axis labels of Figs 8 to 10. Confirm on your BIS copy."
+ },
+ "IS7894": {
+  "cite": "IS 7894:1975, Code of Practice for Stability Analysis of Earth Dams",
+  "tier": "T1",
+  "url": "https://law.resource.org/pub/in/bis/S14/is.7894.1975.pdf",
+  "note": "Slice equation (App. C, C-2.2) and drawdown factor of safety (App. A). Written for earth dams; used because it is the Indian Standard that states the slice equation."
+ },
+ "IS5249": {
+  "cite": "IS 5249:1992, Determination of Dynamic Properties of Soil: Method of Test",
+  "tier": "T1",
+  "url": "https://law.resource.org/pub/in/bis/S03/is.5249.1992.pdf",
+  "note": "G = ρ Vs² (cl. 7.3.2). Strain effects are to be studied from tests (cl. 9.3); no curves are given."
+ },
+ "IS1893_84": {
+  "cite": "IS 1893:1984, Criteria for Earthquake Resistant Design of Structures, cl. 7.4 (earth and rockfill dams)",
+  "tier": "T3",
+  "url": "https://law.resource.org/pub/in/bis/S03/is.1893.1984.pdf",
+  "note": "Part 5 for dams and embankments was still to be formulated in 2024. The clause was found, but the constant 2.9 in T = 2.9 H √(ρ/G) could not be read in the scan. Shown for information; no factor of safety uses it."
+ },
+ "USER": {
+  "cite": "Entered by the engineer",
+  "tier": "T1",
+  "url": "",
+  "note": "Attach the test report or drawing that supports the value."
+ },
+ "CGWB_mandi": {
+  "cite": "CGWB, Ground Water Information Booklet, Mandi District, Himachal Pradesh (2013)",
+  "tier": "T1",
+  "url": "https://cgwb.gov.in/sites/default/files/2022-10/mandi.pdf",
+  "note": "District-level record. It does not replace a borehole or piezometer at the site."
+ },
+ "CGWB_shimla": {
+  "cite": "CGWB, Ground Water Information Booklet, Shimla District, Himachal Pradesh (2013)",
+  "tier": "T1",
+  "url": "https://www.cgwb.gov.in/sites/default/files/2022-10/shimla.pdf",
+  "note": "District-level record. It does not replace a borehole or piezometer at the site."
+ },
+ "CGWB_chamoli": {
+  "cite": "CGWB, Groundwater Brochure of Chamoli District, Uttarakhand",
+  "tier": "T1",
+  "url": "https://cgwb.gov.in/sites/default/files/2022-10/chamoli.pdf",
+  "note": "District-level record. It does not replace a borehole or piezometer at the site."
+ },
+ "CGWB_dehradun": {
+  "cite": "CGWB, Ground Water Brochure, District Dehradun, Uttarakhand (2011)",
+  "tier": "T1",
+  "url": "https://cgwb.gov.in/sites/default/files/2022-10/dehradun.pdf",
+  "note": "District-level record. It does not replace a borehole or piezometer at the site."
+ },
+ "CGWB_jaipur": {
+  "cite": "CGWB, Ground Water Information, Jaipur District, Rajasthan",
+  "tier": "T1",
+  "url": "https://cgwb.gov.in/sites/default/files/2022-10/jaipur.pdf",
+  "note": "District-level record. It does not replace a borehole or piezometer at the site."
+ },
+ "CGWB_jodhpur": {
+  "cite": "CGWB, Ground Water Information, Jodhpur District, Rajasthan (2013)",
+  "tier": "T1",
+  "url": "https://cgwb.gov.in/sites/default/files/2022-10/jodhpur.pdf",
+  "note": "District-level record. It does not replace a borehole or piezometer at the site."
+ },
+ "CGWB_lucknow": {
+  "cite": "CGWB, Ground Water Brochure of Lucknow District, Uttar Pradesh (2008-09)",
+  "tier": "T1",
+  "url": "https://www.cgwb.gov.in/old_website/District_Profile/UP/Lucknow.pdf",
+  "note": "District-level record. It does not replace a borehole or piezometer at the site."
+ },
+ "DSR23": {
+  "cite": "CPWD Delhi Schedule of Rates 2023, item 26.84: uniaxial woven polyester geogrid, supplying and laying",
+  "tier": "T2",
+  "url": "https://arched.ai/resources/dar/new-technologies-and-materials",
+  "note": "Read from a transcription of the CPWD analysis of rates. Delhi prices of April 2023, with 18% GST on the work. ₹ per m²: 40 kN/m 271.45, 60 kN/m 310.30, 80 kN/m 385.00, 100 kN/m 440.25, 120 kN/m 470.10, 150 kN/m 580.65, 200 kN/m 677.75."
+ }
+}

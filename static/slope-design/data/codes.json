@@ -1,0 +1,68 @@
+[
+ [
+  "IS 18591:2024",
+  "Added",
+  "Code of practice that covers reinforced soil slopes directly. The brief did not list it. It is used here as the governing code.",
+  "IS18591"
+ ],
+ [
+  "IS 1893 (Part 1):2016",
+  "Used",
+  "In force. The 2025 revision with Zone VI was withdrawn in March 2026, so this tool keeps Zones II to V.",
+  "IS1893_1"
+ ],
+ [
+  "IS 16362",
+  "Different subject",
+  "The brief lists it as a slope design guideline. It is a geotextile specification for drainage, separation, filtration and erosion control. Used here only for the drainage geotextile.",
+  "IS16362"
+ ],
+ [
+  "IS 16635",
+  "Different subject",
+  "The brief lists it as a slope design guideline. It is the wide-width tensile test. Used here only for how Tult is measured.",
+  "IS16635"
+ ],
+ [
+  "IS 7894:1975",
+  "Used",
+  "Gives the slice equation for a circular surface. IS 18591 asks for the method of slices but does not print the slice formula in the copy read.",
+  "IS7894"
+ ],
+ [
+  "IS 1893 Annex F, Table 4",
+  "Used",
+  "Site response: soil type, design spectrum, depth reduction, cyclic stress and liquefaction.",
+  "IS1893_F"
+ ],
+ [
+  "IS 5249:1992",
+  "Used",
+  "Shear modulus from measured shear wave velocity.",
+  "IS5249"
+ ],
+ [
+  "Wave-propagation GRA (SHAKE, DEEPSOIL)",
+  "Not in any IS code",
+  "IS 1893 cl. 6.4.7 allows a site-specific study but gives no equations for it. The tool accepts the surface PGA from such a report and never goes below the code value.",
+  "IS1893_F"
+ ],
+ [
+  "IRC and FHWA documents",
+  "Off by default",
+  "IRC:75, IRC:SP:102, FHWA and UFC values appear only if you switch off “IS codes only”.",
+  "IRC75"
+ ],
+ [
+  "IS 14458 / IS 14680",
+  "To be read",
+  "Relevant for hilly sites. Clauses have not been read yet, so no number in this tool relies on them.",
+  "IS14458"
+ ],
+ [
+  "IS 1498 / IS 2720",
+  "Used",
+  "Soil group symbols and test methods. No typical strength values are taken from them.",
+  "IS1498"
+ ]
+]
