@@ -23,6 +23,18 @@
   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1496241",
   "note": "Issued against IS 1893 (Part 1):2002. Confirm the zone on Fig. 1 and Annex E of the 2016 edition."
  },
+ "IRC23": {
+  "cite": "IRC:SP:23-1993, Vertical Curves for Highways: terrain classification by cross slope",
+  "tier": "T2",
+  "url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.023.1993.pdf",
+  "note": "Plain 0 to 10%, rolling 10 to 25%, mountainous 25 to 60%, steep above 60%. Used only to suggest the terrain type, not in any design formula. Here the slope is the mean within 1 km from satellite heights."
+ },
+ "BMTPC": {
+  "cite": "BMTPC, Vulnerability Atlas of India: earthquake hazard map with Zones II to V of IS 1893",
+  "tier": "T1",
+  "url": "https://www.bmtpc.org/datafiles/cms/file/map%20of%20india/eq-india.pdf",
+  "note": "Government of India map, drawn on the 2002 edition. Confirm on Fig. 1 of IS 1893 (Part 1):2016."
+ },
  "IRC75": {
   "cite": "IRC:75-2015, Guidelines for the Design of High Embankments (First Revision)",
   "tier": "T1",
@@ -112,6 +124,12 @@
   "tier": "T1",
   "url": "https://open-meteo.com/en/docs/elevation-api",
   "note": "90 m surface model. Use for siting only; take design levels from survey."
+ },
+ "TERTILE": {
+  "cite": "Terrain Tiles (Mapzen, a Linux Foundation project), AWS Registry of Open Data; over India mainly SRTM",
+  "tier": "T1",
+  "url": "https://registry.opendata.aws/terrain-tiles/",
+  "note": "Ground heights about 30 m apart. Use for siting only; take design levels from survey."
  },
  "GOOGLE": {
   "cite": "Google Maps Elevation Service",

@@ -22,7 +22,32 @@ window.Adapters = (function () {
       return { v: Math.round(r.results[0].elevation), src: "GOOGLE" };
     } catch (e) { /* fall through to the open service */ }
     try { const j = await getJSON(`${C.elevationUrl}?latitude=${lat}&longitude=${lon}`); return { v: Math.round(j.elevation[0]), src: "COPDEM" }; }
-    catch (e) { return null; }
+    catch (e) { /* daily limit or no network: read the terrain tiles */ }
+    try { const h = await grid(12); return { v: Math.round(await h(lat, lon)), src: "TERTILE" }; } catch (e) { return null; }
+  }
+  /* Ground heights from open terrain tiles (Terrarium PNG: height = R*256 + G + B/256 - 32768) */
+  const tiles = {};
+  function tile(z, x, y) {
+    const k = [z, x, y].join("/"); return tiles[k] = tiles[k] || (async () => {
+      const c = new AbortController(), t = setTimeout(() => c.abort(), C.timeoutMs); let r; try { r = await fetch(`${C.terrainUrl}/${k}.png`, { signal: c.signal }); if (!r.ok) throw new Error("HTTP " + r.status); r = await r.blob(); } finally { clearTimeout(t); }
+      const b = await createImageBitmap(r, { colorSpaceConversion: "none", premultiplyAlpha: "none" }), v = document.createElement("canvas"); v.width = v.height = 256; const g = v.getContext("2d", { willReadFrequently: true }); g.drawImage(b, 0, 0); return g.getImageData(0, 0, 256, 256).data;
+    })().catch(e => { delete tiles[k]; throw e; });
+  }
+  async function grid(z) { return async (lat, lon) => { const n = 256 * 2 ** z, s = Math.sin(lat * Math.PI / 180), X = Math.floor((lon + 180) / 360 * n), Y = Math.floor((.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n), d = await tile(z, X >> 8, Y >> 8), i = ((Y & 255) * 256 + (X & 255)) * 4; return d[i] * 256 + d[i + 1] + d[i + 2] / 256 - 32768; }; }
+  /* Terrain type from the mean ground slope within 1 km (IRC cross-slope classes) and the sea within 5 km. */
+  async function terrain(lat, lon) {
+    const kx = 111320 * Math.cos(lat * Math.PI / 180), ky = 110570;
+    async function sample(h, step, n) { const jobs = []; for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) jobs.push(h(lat + i * step / ky, lon + j * step / kx)); return Promise.all(jobs); }
+    const slope = (a, step, n) => { const w = 2 * n + 1, s = []; for (let i = 1; i < w - 1; i++) for (let j = 1; j < w - 1; j++) if (Math.hypot(i - n, j - n) * step <= 1050) s.push(Math.hypot(a[(i + 1) * w + j] - a[(i - 1) * w + j], a[i * w + j + 1] - a[i * w + j - 1]) / (2 * step) * 100); return s.reduce((p, q) => p + q, 0) / s.length; };
+    let pct, sea = false, z0 = null, src = "TERTILE";
+    try {
+      const a = await sample(await grid(12), 90, 12); pct = slope(a, 90, 12); z0 = a[(a.length - 1) / 2];
+      if (z0 <= 30) { const b = await sample(await grid(10), 500, 10); sea = b.filter(x => x <= 0).length / b.length >= .02; }
+    } catch (e) {
+      const la = [], lo = [], n = 4, st = 250; for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) { la.push((lat + i * st / ky).toFixed(5)); lo.push((lon + j * st / kx).toFixed(5)); }
+      try { const r = await getJSON(`${C.elevationUrl}?latitude=${la}&longitude=${lo}`); if (!r.elevation || r.elevation.length !== 81) return null; pct = slope(r.elevation, st, n); src = "COPDEM"; } catch (x) { return null; }
+    }
+    return { ...Logic.terrainOf(pct, sea), pct, src };
   }
   /* loc: {state, district, lat, lon, terrain}; D: loaded data files */
   async function fetchSite(loc, D) {
@@ -48,7 +73,8 @@ window.Adapters = (function () {
   async function places(state) { const j = await file(state.toLowerCase().replace(/[^a-z0-9]+/g, "-")); return j.p.map(p => ({ name: p[0], pin: p[1], lat: p[2], lon: p[3], district: j.d[p[4]], state, k: p[5], pop: p[6] })); }
   async function search(q, loc, D) {
     const c = q.match(/^\s*(-?\d+(?:\.\d+)?)\s*°?\s*N?[,\s]+(-?\d+(?:\.\d+)?)\s*°?\s*E?\s*$/i);
-    if (c && +c[1] > 5 && +c[1] < 38 && +c[2] > 67 && +c[2] < 98) return [{ name: `${c[1]}°N, ${c[2]}°E`, sub: "Coordinates", lat: +c[1], lon: +c[2], pinIt: true }];
+    if (c && !D.inIndia(+c[1], +c[2])) return Object.assign([], { foreign: `${c[1]}, ${c[2]}` });
+    if (c) return [{ name: `${c[1]}°N, ${c[2]}°E`, sub: "Coordinates", lat: +c[1], lon: +c[2], pinIt: true }];
     const Q = key(q); if (Q.length < 2) return [];
     const near = loc.state ? await places(loc.state) : [], ind = await file("india");
     const all = near.concat(ind.p.map(p => { const [s, d] = ind.a[p[4]].split("|"); return { name: p[0], pin: p[1], lat: p[2], lon: p[3], state: s, district: d, k: 1, pop: p[5] }; }).filter(p => p.state !== loc.state));
@@ -59,10 +85,17 @@ window.Adapters = (function () {
     for (const [, p] of sc.sort((a, b) => a[0] - b[0])) { const u = p.name + p.district; if (seen.has(u)) continue; seen.add(u); out.push({ ...p, sub: p.sub || `${p.district}, ${p.state}${p.pin ? ", PIN " + p.pin : ""}` }); if (out.length === 8) break; }
     return out;
   }
-  async function online(q) {
+  async function online(q, D) {
     if (window.google && google.maps && google.maps.importLibrary) { const { Geocoder } = await google.maps.importLibrary("geocoding"), r = await new Geocoder().geocode({ address: q, region: "IN", componentRestrictions: { country: "IN" } }); return r.results.slice(0, 6).map(x => ({ name: x.formatted_address, sub: "Google", lat: x.geometry.location.lat(), lon: x.geometry.location.lng() })); }
     const j = await getJSON("https://nominatim.openstreetmap.org/search?" + new URLSearchParams({ q, format: "jsonv2", countrycodes: "in", limit: 6 }));
-    return j.map(x => ({ name: x.display_name, sub: "OpenStreetMap", lat: +x.lat, lon: +x.lon }));
+    const mine = j.map(x => ({ name: x.display_name, sub: "OpenStreetMap", lat: +x.lat, lon: +x.lon })).filter(x => D.inIndia(x.lat, x.lon)); if (mine.length) return mine;
+    await new Promise(r => setTimeout(r, 1100)); // the free service allows one request a second
+    const w = (await getJSON("https://nominatim.openstreetmap.org/search?" + new URLSearchParams({ q, format: "jsonv2", limit: 1, "accept-language": "en" }))).filter(x => !D.inIndia(+x.lat, +x.lon));
+    return Object.assign([], { foreign: w.length ? w[0].display_name : "" });
+  }
+  /* One village by name, asked once when it is chosen and has no bundled position. */
+  async function village(name, loc) {
+    try { const j = await getJSON("https://nominatim.openstreetmap.org/search?" + new URLSearchParams({ q: `${name}, ${loc.district}, ${loc.state}`, format: "jsonv2", countrycodes: "in", limit: 1 })); return j.length ? { lat: +j[0].lat, lon: +j[0].lon, how: "OpenStreetMap" } : null; } catch (e) { return null; }
   }
   /* Best known position of a tehsil or village inside a district. */
   async function locate(loc, names, villages) {
@@ -72,5 +105,5 @@ window.Adapters = (function () {
     const set = new Set(villages.map(key)), m = p.filter(x => set.has(key(x.name))); if (m.length < 3) return null;
     const mid = k => m.map(x => x[k]).sort((a, b) => a - b)[m.length >> 1]; return { lat: mid("lat"), lon: mid("lon"), how: m.length + " of its villages" };
   }
-  return { elevation, fetchSite, search, online, locate, places };
+  return { elevation, terrain, fetchSite, search, online, village, locate, places };
 })();

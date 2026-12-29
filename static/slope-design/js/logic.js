@@ -40,7 +40,7 @@ function seismicZone(SZ, state, lat, lon) {
   const list = near.filter(t => t.km <= SZ.radiusShow).slice(0, 3);
   const out = (zone, basis, confirm) => ({ zone, basis, confirm, near: list });
   for (const z in SZ.wholeState) if (SZ.wholeState[z].includes(state)) return out(z, `The BIS list places all of ${state} in Zone ${z}.`, false);
-  if (near[0].km <= SZ.radiusNear) return out(near[0].zone, `${near[0].name}, ${Math.round(near[0].km)} km away, is listed in Zone ${near[0].zone}.`, false);
+  if (near[0].km <= SZ.radiusNear) return out(near[0].zone, near[0].km < 1 ? `The pin is in ${near[0].name}, which the BIS town list places in Zone ${near[0].zone}.` : `${near[0].name}, ${Math.round(near[0].km)} km away, is in Zone ${near[0].zone} in the BIS town list.`, false);
   if (SZ.mixedIVV.includes(state)) return out("V", `${state} lies partly in Zone IV and partly in Zone V. The higher zone is taken until you confirm it on the map.`, true);
   const c = near.filter(t => t.km <= SZ.radiusAdopt);
   if (c.length) {
@@ -48,6 +48,13 @@ function seismicZone(SZ, state, lat, lon) {
     return out(m.zone, `Highest zone among ${c.length} listed town${c.length > 1 ? "s" : ""} within ${SZ.radiusAdopt} km (${m.name}, ${Math.round(m.km)} km).`, true);
   }
   return out(null, `No listed town within ${SZ.radiusAdopt} km. Read the zone from Fig. 1 of IS 1893 (Part 1):2016.`, true);
+}
+
+/* Terrain from the general ground slope, percent. IRC classes: plain to 10, rolling to 25, mountainous to 60, steep above. */
+function terrainOf(pct, sea) {
+  const p = Math.round(pct);
+  if (sea && pct <= 25) return { t: "coastal", why: `Low ground within 5 km of the sea, mean ground slope ${p}%.` };
+  return pct <= 10 ? { t: "plain", why: `Mean ground slope ${p}% within 1 km. Plain is up to 10%.` } : pct <= 25 ? { t: "rolling", why: `Mean ground slope ${p}% within 1 km. Rolling is 10 to 25%.` } : { t: "hilly", why: `Mean ground slope ${p}% within 1 km. Mountainous is above 25%.` };
 }
 
 const GG = ["ggu", "ggb"], GT = ["wgt", "ngt"], GEO = [...GG, ...GT];
@@ -216,6 +223,6 @@ function checks(R, site, v, d, F, ack, strict) {
 }
 
 function visible(f, v) { return !f.show || Object.entries(f.show).every(([k, a]) => a.includes(v[k])); }
-const api = { num, km, inGeom, nearGeom, seismicZone, baseline, derive, checks, visible, isGeo };
+const api = { num, km, inGeom, nearGeom, seismicZone, terrainOf, baseline, derive, checks, visible, isGeo };
 if (typeof module !== "undefined") module.exports = api; else root.Logic = api;
 })(typeof window !== "undefined" ? window : globalThis);

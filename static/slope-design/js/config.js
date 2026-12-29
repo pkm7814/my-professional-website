@@ -7,5 +7,6 @@ window.RSS_CONFIG = {
   // GET <url>?lat=..&lon=..&state=..&district=.. with JSON {value, note, sourceId} (see README).
   endpoints: { soil: "", geology: "", water: "", rain: "", cover: "", seismic: "" },
   elevationUrl: "https://api.open-meteo.com/v1/elevation",
+  terrainUrl: "https://s3.amazonaws.com/elevation-tiles-prod/terrarium",
   timeoutMs: 8000
 };

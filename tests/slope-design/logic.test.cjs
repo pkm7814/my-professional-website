@@ -116,3 +116,7 @@ console.log("site response and stability tests passed");
 { // trend charts pass through the design point; longer layers never lower the earthquake factor much
   const assert = require("assert"), T = require("../../static/slope-design/js/stab.js"), u = a => ({ bf: a, rt: a, fn: a }), o = { H: 12, beta: 60, i: 0, toe: 0, L: 14, Sv: .5, Tal: 50, wrap: true, gwt: 9.81, zc: 0, g: u(19), gs: u(20), c: { bf: 0, rt: 5, fn: 10 }, phi: u(32), kh: .1, kv: 0, q: 0, qe: 0, ywR: -4, ywF: -4 }, s = T.study(o);
   assert(s.length[8][2] > s.length[0][2]); assert(s.earthquake.every((p, i, a) => !i || p[2] <= a[i - 1][2] + .01)); assert(s.water[8][1] < s.water[0][1]); assert(s.ky > .1); console.log("trend chart tests passed"); }
+
+{ // terrain classes by ground slope (IRC cross-slope limits) and the India limit
+  const assert = require("assert"), L = require("../../static/slope-design/js/logic.js"), t = (p, s) => L.terrainOf(p, s).t;
+  assert.equal(t(3), "plain"); assert.equal(t(10), "plain"); assert.equal(t(12), "rolling"); assert.equal(t(25), "rolling"); assert.equal(t(26), "hilly"); assert.equal(t(3, true), "coastal"); assert.equal(t(40, true), "hilly"); console.log("terrain tests passed"); }

@@ -97,3 +97,8 @@ h1,h2{font-family:var(--serif);font-weight:600}
 .have{margin:0;padding-left:20px;display:grid;gap:4px}.err{color:var(--bad);font-size:14px}
 .shoot{position:fixed;left:-12000px;top:0;width:1000px;color-scheme:light;--accent:#1d4e89}
 @media(max-width:480px){.sitebar .brand span:last-child{font-size:16px}.sitebar nav a{padding:10px 6px}}
+
+.err1{display:flex;gap:10px;align-items:flex-start;color:var(--bad);font-weight:600}.err1 svg{flex:none}.srch .err1{margin-top:8px}
+.zbox{border:2px solid var(--accent);border-radius:10px;padding:14px 16px;margin-top:16px;display:grid;gap:8px;background:var(--infbg)}.zbox.ok{border-color:var(--ok);background:var(--okbg)}
+.zh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.zh h3{font:600 22px/1.2 var(--serif)}.zh span{font-weight:700;font-size:17px}.zbox p{font-size:15px}.zbox .acts{margin:0}.zok{color:var(--ok);font-weight:700}
+.zmaps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.zmaps a{font-weight:600}.zmaps span{display:block;font-size:14px;color:var(--mute)}
