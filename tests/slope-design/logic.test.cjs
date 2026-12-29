@@ -47,9 +47,20 @@ const id=n0.find(c=>c.key==="bench").id;assert.equal(lv(run({...q,bench:"none"},
 for(const l of[b])for(const k in l)if(l[k].src)assert(S[l[k].src],k);
 console.log("recommendation and decision tests passed");
 
-// ---- IS codes only: no number may come from a non-IS source
-{const v={H:12,beta:60,bf_cls:"GM",rt_cls:"SM",fn_cls:"CL",bf_phi:34,rt_c:8,rt_phi:30};const all={};for(let i=0;i<4;i++){const q=L.baseline(R,site("mandi","hilly",1331,"V"),v,all,true);for(const k in q){assert(!R.nonIS.includes(q[k].src),k+" "+q[k].src);if(q[k].kind==="sug")all[k]=1}}
-const q=L.baseline(R,site("mandi","hilly",1331,"V"),v,{},true);assert(!q.RFcr&&!q.rt_phi&&!q.Tult);assert.equal(q.rtype.v,"ggu");assert.equal(q.poly.v,"PET");assert.equal(q.tc.v,"no")}
+// ---- IS codes only: a value from any other document is offered, marked, and never filled in
+{const v={H:12,beta:60,bf_cls:"GM",rt_cls:"SM",fn_cls:"CL",bf_phi:34,rt_c:8,rt_phi:30},st=site("mandi","hilly",1331,"V");const all={};
+for(let i=0;i<5;i++){const q=L.baseline(R,st,v,all,true);for(const k in q){if(R.nonIS.includes(q[k].src))assert(q[k].alt&&q[k].kind==="sug",k);if(q[k].kind==="sug"&&!q[k].alt)all[k]=1}}
+for(const k in all)assert(!R.nonIS.includes(L.baseline(R,st,v,all,true)[k].src),k);
+let q=L.baseline(R,st,v,{},true);for(const k of["RFcr","RFid","RFd","RFw","rt_g","rt_phi"])assert(q[k].alt&&q[k].kind==="sug",k);assert(!q.Tult);assert.equal(q.rtype.v,"ggu");assert.equal(q.poly.v,"PET");assert.equal(q.tc.v,"no");
+for(let i=0;i<5;i++){q=L.baseline(R,st,v,all,true);for(const k in q)if(q[k].kind==="sug")all[k]=1}assert(q.Tult.alt&&q.Tult.v>=40);
+const loose=L.baseline(R,st,v,{},false);for(const k in loose)assert(!loose[k].alt,k);assert.equal(loose.RFcr.kind,"code");}
+// suggestions from the soil and water read in Part 1
+{const g=(sand,silt,clay,stones)=>K.groupOf({sand,silt,clay,stones});assert.deepEqual([g(33,25,43,11),g(38,34,28,8),g(20,70,10,0),g(51,30,19,31),g(60,18,22,5),g(92,5,3,2),g(50,25,25,60)],["CH","CL","ML","SM","SC","SP","GC"]);
+const st={terrain:"plain",soil:{tex:{sand:33,silt:25,clay:43,stones:11}},water:{value:null},rain:{value:815},seismic:{zone:"II",src:"PIB",basis:""}};let q=L.baseline(R,st,{H:8},{rt_cls:1},true);
+assert.equal(q.rt_cls.v,"CH");assert(/clay 43%/.test(q.rt_cls.note));assert.equal(q.rt_phi.v,19);assert(q.dw.kind==="sug"&&q.dw.v===8);assert(!L.baseline(R,st,{},{},true).dw);assert.equal(q.drainOn.v,"yes");assert(/No water level is known/.test(q.wcond.note));assert.equal(L.baseline(R,st,{H:8,dw:12},{},true).drainOn.v,"no");
+q=L.baseline(R,{...st,soil:{}},{H:8,rt_cls:"SP"},{},true);assert.equal(q.rt_phi.v,34);assert(/no SP row/.test(q.rt_phi.note));
+const e=J("example.json");assert(e.site&&e.site.seismic.zone==="V"&&e.site.cover&&e.site.physio);for(const k of["soil","geology","water","rain","cover","physio","seismic"])assert(S[e.site[k].src],k);
+const v=eff(e.site,e.v);assert.equal(L.checks(R,e.site,v,L.derive(R,SZ,v),F,{},true).filter(c=>c.level==="missing"||c.level==="error").length,0);}
 near(L.derive(R,SZ,{zone:"IV",smethod:"is18591",pga:0.30}).kh,.15);near(L.derive(R,SZ,{zone:"IV",smethod:"is18591",pga:0.1}).kh,.12);
 // ---- site response, hand values
 const W=require("../../static/slope-design/js/site.js");

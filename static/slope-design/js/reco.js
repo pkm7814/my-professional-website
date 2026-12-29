@@ -34,9 +34,15 @@ function geosynthetics(R, c, strict) {
   return list.sort((a, b) => b.fit - a.fit || (a.rf || 99) - (b.rf || 99));
 }
 
+/* Soil group from the grain sizes read at the pin. Fines are silt + clay, stones above 2 mm; close to, not the same as, the IS 1498 sieves. */
+function groupOf(t) {
+  const m = 1 - t.stones / 100, fines = (t.silt + t.clay) * m, sand = t.sand * m;
+  if (fines >= 50) return t.clay >= 40 ? "CH" : t.clay >= 15 ? "CL" : "ML";
+  return (t.stones > sand ? "G" : "S") + (fines < 12 ? "P" : t.clay >= 20 ? "C" : "M");
+}
 function recommend(R, site, g, set, strict) {
   const n = k => num(g(k)), ter = site && site.terrain, H = n("H"), be = n("beta"), z = g("zone"), rain = site && site.rain && typeof site.rain.value === "number" ? site.rain.value : null;
-  const hill = ter === "hilly", J = (k, v, why) => set(k, v, null, why, "rec", "judge"), C = (k, v, src, why) => set(k, v, src, why, "rec", "code"), S = (k, v, src, why, basis) => set(k, v, src, why, "sug", basis || (src ? "table" : "judge"));
+  const hill = ter === "hilly", J = (k, v, why) => set(k, v, null, why, "rec", "judge"), C = (k, v, src, why) => set(k, v, src, why, "rec", "code"), S = (k, v, src, why, basis, alt) => set(k, v, src, why, "sug", basis || (src ? "table" : "judge"), alt);
   const D = site && site.record && root.RSS_SITES ? root.RSS_SITES[site.record] : null, B = R.typical;
   // geometry
   if (ter) { S("beta", ter === "plain" ? 45 : 60, null, ter === "plain" ? "45° needs no facing on well-graded fill. Go steeper only if land width is short." : "Common compromise where width is short. Must stay under 70°."); }
@@ -48,22 +54,23 @@ function recommend(R, site, g, set, strict) {
   J("bW", 1.5, "Room for a drain and foot access. The code gives no figure for slopes.");
   // water and drainage
   const wet = ter === "coastal" ? "sub" : hill && (rain == null || rain > 1000) ? "seep" : H && n("dw") != null && n("dw") < H ? "seep" : "dry";
-  J("wcond", wet, { sub: "Coastal or riverine site: check flood level and drawdown.", seep: hill ? "Hill cut with monsoon seepage." : "Recorded water table lies within the slope height.", dry: "Recorded water table is below the slope." }[wet]);
-  const w = g("wcond"), fineFill = FINE.includes(g("bf_cls")) || n("bf_fines") > 15, needD = w !== "dry" || hill || rain > 1000 || fineFill;
-  C("drainOn", needD ? "yes" : "no", "IS18591", needD ? "Water, hill seepage, high rainfall or fine fill calls for drains (cl. 43.13)." : "Dry, free-draining and low rainfall. Surface drains are still good practice.");
+  const unk = !!site && !(site.water && site.water.shallow != null) && (n("dw") == null || n("dw") === H); // no record and no level entered
+  J("wcond", wet, { sub: "Coastal or riverine site: check flood level and drawdown.", seep: hill ? "Hill cut with monsoon seepage." : "The water table lies within the slope height.", dry: unk ? "No water level is known here, so this is only a starting choice. Change it once a borehole shows water." : "The water table is below the slope." }[wet]);
+  const w = g("wcond"), fineFill = FINE.includes(g("bf_cls")) || n("bf_fines") > 15, needD = w !== "dry" || hill || rain > 1000 || fineFill || unk;
+  C("drainOn", needD ? "yes" : "no", "IS18591", needD ? unk && w === "dry" && !hill && !(rain > 1000) && !fineFill ? "The water level is not known here, so drains are the cautious choice (cl. 43.13)." : "Water, hill seepage, high rainfall or fine fill calls for drains (cl. 43.13)." + (rain != null ? ` Rainfall here is about ${Math.round(rain)} mm a year.` : "") : "Dry, free-draining and low rainfall. Surface drains are still good practice.");
   J("drains", w === "sub" || w === "drawdown" ? ["basal", "pipe", "surface"] : needD ? ["chimney", "basal", "pipe", "surface"] : ["surface"], "Drain behind and below the fill, collect in pipes, and keep crest water off the face.");
   // soils
-  const cls = D ? D.cls : { hilly: "GM", rolling: "SM", plain: "ML", coastal: "SP" }[ter], cw = D ? D.clsWhy : "Typical for this terrain type only.";
+  const tx = site && site.soil && site.soil.tex, at = tx ? groupOf(tx) : null, cls = at || (D ? D.cls : { hilly: "GM", rolling: "SM", plain: "ML", coastal: "SP" }[ter]), cw = at ? `From the grain sizes read at the pin in Part 1: sand ${tx.sand}%, silt ${tx.silt}%, clay ${tx.clay}%, stones ${tx.stones}%. They are a model of the top metre, so confirm with a borehole.${D && D.cls !== at ? ` The district record points to ${D.cls}.` : ""}` : D ? D.clsWhy : "Typical for this terrain type only.";
   if (cls) { S("rt_cls", cls, null, cw); S("fn_cls", cls, null, cw); }
   S("bf_cls", hill || ter === "rolling" ? "GM" : "SM", "IS18591", "Granular fill with some fines that can meet Table 5. Confirm that a borrow source exists.", "judge");
   for (const p of ["bf", "rt", "fn"]) {
-    const t = B[g(p + "_cls")]; if (!t) continue;
-    const gd = (t[0] + t[1]) / 2 * 9.81, wo = (t[2] + t[3]) / 200, m = " Typical of compacted soil in this group; natural ground can be weaker.";
+    const sp = g(p + "_cls") === "SP", t = sp ? B.SM : B[g(p + "_cls")]; if (!t) continue;
+    const gd = (t[0] + t[1]) / 2 * 9.81, wo = (t[2] + t[3]) / 200, m = (sp ? " The table read has no SP row, so its SM row is used." : "") + " Typical of compacted soil in this group; natural ground can be weaker.";
     S(p + "_g", Math.round(gd * (1 + wo) * 2) / 2, "UFC", "Mid-range dry unit weight at optimum moisture." + m);
     S(p + "_gs", Math.round((gd * (1 - 1 / 2.65) + 9.81) * 2) / 2, "UFC", "From the same dry unit weight with a grain specific gravity of 2.65." + m);
     if (p !== "bf" && t[4] != null) { S(p + "_phi", t[4], "UFC", "Table value for " + g(p + "_cls") + "." + m); S(p + "_c", FINE.includes(g(p + "_cls")) ? t[5] : 0, "UFC", FINE.includes(g(p + "_cls")) ? "Saturated cohesion from the table." + m : "Taken as zero for sands and gravels, on the cautious side."); }
   }
-  S("test", w !== "dry" || FINE.includes(g("rt_cls")) ? "cu" : "ds", "IS2720", w !== "dry" ? "Water is present, so effective strength with pore pressure is needed." : "Suits free-draining soil.", "judge");
+  S("test", w !== "dry" || FINE.includes(g("rt_cls")) ? "cu" : "ds", "IS2720", w !== "dry" ? "Water is present, so effective strength with pore pressure is needed." : FINE.includes(g("rt_cls")) ? "Fine-grained soil drains slowly, so pore pressure must be measured in the test." : "Suits free-draining soil.", "judge");
   // reinforcement
   J("ph", "mid", "Most natural soils. Test the fill: saline, lime-treated or ash fill can lie outside this range.");
   J("fsize", /^G/.test(g("bf_cls") || "G") ? "coarse" : "fine", /^G/.test(g("bf_cls") || "G") ? "Gravelly fill damages geosynthetics more during placing." : "Sandy or finer fill.");
@@ -77,14 +84,14 @@ function recommend(R, site, g, set, strict) {
   const geo = geosynthetics(R, { fsize: g("fsize") || "coarse", ph: g("ph") || "mid", steep, wrap: g("face") === "wrap", fineWet: fineFill && w !== "dry" }, strict), top = geo[0];
   set("rtype", top.type, "IS18591", top.why + (strict ? " Allowed by cl. 42.1. The code gives no ranking, so the choice among allowed types is judgement." : ` Lowest combined reduction factor among suitable types: ${top.rf.toFixed(1)}. Type is allowed by cl. 42.1.`), "rec", "code");
   const own = geo.filter(x => x.type === g("rtype"))[0]; if (own) set("poly", own.poly, strict ? null : "FHWA43", own.type === "ggu" && own.poly === "PET" ? "Polyester creeps least of the three polymers, so more of the strength can be used." : own.why, "rec", strict ? "judge" : "table");
-  if (!strict) S("RFw", 1.1, null, "For layers covered within days. Take the certified value for longer exposure.");
+  S("RFw", 1.1, null, "For layers covered within days. Take the certified value for longer exposure.", "judge", true);
   S("Lw", R.reembed.v, "IS18591", "Minimum return into the fill (cl. 43.12.2.3).", "code");
   const o = {};
   if (H && be && n("bf_phi") && n("Sv")) {
     const ga = n("bf_g") || 20, q = (n("qL") || 0) + (n("qD") || 0), qe = (n("qL") || 0) * (n("qSeis") || 0) + (n("qD") || 0), st = wedgeForce(H, be, n("bf_phi"), ga, q, 1.4, 0), kh = root.RSS_Z && z ? root.RSS_Z[z] / 2 : 0, se = wedgeForce(H, be, n("bf_phi"), ga, qe, 1.1, kh);
     const T = Math.max(st.T, se.T), k = H > 6 ? 1.5 : 1, Tm = T * n("Sv") / H * k, rf = ["RFcr", "RFid", "RFd"].reduce((a, x) => a * (n(x) || 1), 1) * (n("RFw") || 1.1);
     o.size = { st: st.T, se: se.T, Tm, need: Tm * rf, gov: se.T > st.T ? "seismic" : "static" };
-    if (Tm > 0 && !strict) { const gr = GRADES.find(x => x >= Tm * rf); const why = `Trial size only. Dry planar wedge, ${o.size.gov} case: ${T.toFixed(0)} kN/m in total, ${Tm.toFixed(1)} kN/m in the most loaded layer. Part 5 must confirm it.`; if (gr) S("Tult", gr, null, why); S("Tst", Math.ceil(Tm / 5) * 5, null, why); }
+    if (Tm > 0 && ["RFcr", "RFid", "RFd"].every(x => n(x) >= 1)) { const gr = GRADES.find(x => x >= Tm * rf); const why = `Trial size only. Dry planar wedge, ${o.size.gov} case: ${T.toFixed(0)} kN/m in total, ${Tm.toFixed(1)} kN/m in the most loaded layer. Part 5 must confirm it.`; if (gr) S("Tult", gr, null, why, "judge", true); S("Tst", Math.ceil(Tm / 5) * 5, null, why, "judge", true); }
   }
   // loads and category
   S("qD", 12, null, "About 0.55 m of pavement at 22 kN/m³. Use the real crust thickness.");
@@ -98,6 +105,6 @@ function recommend(R, site, g, set, strict) {
   J("adv", ["IV", "V"].includes(z) && (g("imp") === "yes" || H > 30) ? (H > 30 ? "fem" : "newmark") : "none", ["IV", "V"].includes(z) ? "The code asks for a more advanced method on important slopes (cl. 43.9.3) but names none. Newmark gives a displacement to judge." : "Pseudo-static analysis is enough in Zones II and III.");
   o.geo = geo; return o;
 }
-const api = { recommend, geosynthetics, wedgeForce, rfOf };
+const api = { recommend, groupOf, geosynthetics, wedgeForce, rfOf };
 if (typeof module !== "undefined") module.exports = api; else root.Reco = api;
 })(typeof window !== "undefined" ? window : globalThis);

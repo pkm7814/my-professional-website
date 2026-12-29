@@ -68,7 +68,7 @@ function baseline(R, site, v, acc, strict) {
   return p;
 }
 function pass(R, site, v, acc, prev, strict) {
-  const b = {}, set = (k, val, src, note, kind, basis) => { if (val != null && !(strict && R.nonIS.includes(src))) b[k] = { v: val, src, note, kind: kind || "code", basis }; };
+  const b = {}, set = (k, val, src, note, kind, basis, alt) => { if (val == null) return; alt = !!(strict && (alt || R.nonIS.includes(src))); b[k] = { v: val, src, note, kind: alt ? "sug" : kind || "code", basis: basis || (alt ? "table" : undefined), ...(alt ? { alt } : {}) }; }; // alt: not from an IS code, so with IS codes only it is offered and never filled in
   if (site) {
     if (site.seismic && site.seismic.zone) set("zone", site.seismic.zone, site.seismic.src, site.seismic.basis, "auto");
     if (site.water && site.water.shallow != null) set("dw", site.water.shallow, site.water.src, "Shallowest level on record for the district, taken as the cautious start. Replace with a piezometer reading.", "auto");
@@ -103,6 +103,7 @@ function pass(R, site, v, acc, prev, strict) {
   set("C60", +({ std: 1, rope: .75, trip: 1.33 }[g("ham") || "std"] * { std: 1, nl: 1.1, nd: 1.2, ll: .9, ld: .8 }[g("samp") || "std"] * { 100: 1, 150: 1.05, 200: 1.15 }[g("bdia") || "100"]).toFixed(3), "IS1893_F", "Product of the Table 12 factors chosen here.");
   set("fK", .6, "IS1893_F", "0.6 gives the lowest strength in the range.", "assume"); set("ksw", "15", "IS1893_F", "The annex asks for it where depth is over 15 m. The second choice is more cautious, and IIT Gandhinagar's solved example uses it.", "rec", "code");
   { const w = g("sdw") !== undefined ? g("sdw") : g("dw"); if (num(w) != null) set("ldt", num(w), null, "Same as the design water table. Change it if the borehole was drilled in another season.", "assume"); }
+  if (H && !(site && site.water && site.water.shallow != null)) set("dw", H, null, "No groundwater record here. First trial only: water at toe level, which holds only if the drains work. Measure it in a borehole, and try a higher level too.", "sug", "judge");
   if (g("dw") != null) set("sdw", num(g("dw")), null, "Same as the depth in Part 2. Change it if the borehole is not at crest level.", "assume");
   { const T = num(g("Tult")), D = [[40, 271.45], [60, 310.3], [80, 385], [100, 440.25], [120, 470.1], [150, 580.65], [200, 677.75]], r = T && isGeo(g("rtype")) && D.find(x => x[0] >= T); if (r) set("rate", r[1], "DSR23", `Rate for the ${r[0]} kN/m polyester grade, Delhi, April 2023. Update it for your place and date.`, "assume"); set("lap", 10, "JUDGE", "A usual allowance. No code value was found.", "assume"); }
   set("qSeis", R.liveSeis.v, R.liveSeis.src, `Share of live load above 3 kN/m² taken with the earthquake (${R.liveSeis.cl}, written for buildings; confirm on your copy).`, "assume");
@@ -227,10 +228,10 @@ const WRB = { Acrisols: "acid clayey soil", Alisols: "acid clayey soil", Andosol
 const title = s => s.toLowerCase().replace(/(^|[^a-z'’])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(And|Of|The)\b/g, m => m.toLowerCase()).replace(/\b(Ii|Iii|Iv|Vi|Vii|Viii)\b/g, m => m.toUpperCase());
 const read = {
   soil(cls, tex) {
-    const p = (cls && cls.wrb_class_probability || []).filter(x => x[1] > 0).slice(0, 3); let t = null;
-    if (tex && tex.properties) { const g = {}; for (const l of tex.properties.layers) { const m = l.depths[0].values.mean; if (m != null) g[l.name] = Math.round(m / l.unit_measure.d_factor); } if (g.sand != null && g.clay != null && g.silt != null) t = `At 60 to 100 cm depth: sand ${g.sand}%, silt ${g.silt}%, clay ${g.clay}%` + (g.cfvo != null ? `, stones ${g.cfvo}% by volume.` : "."); }
+    const p = (cls && cls.wrb_class_probability || []).filter(x => x[1] > 0).slice(0, 3); const g = {}; let t = null;
+    if (tex && tex.properties) { for (const l of tex.properties.layers) { const m = l.depths[0].values.mean; if (m != null) g[l.name] = Math.round(m / l.unit_measure.d_factor); } if (g.sand != null && g.clay != null && g.silt != null) t = `At 60 to 100 cm depth: sand ${g.sand}%, silt ${g.silt}%, clay ${g.clay}%` + (g.cfvo != null ? `, stones ${g.cfvo}% by volume.` : "."); }
     if (!p.length && !t) return null;
-    return { value: p.length ? p.map((x, i) => `${x[0]}${i ? "" : WRB[x[0]] ? ` (${WRB[x[0]]})` : ""}, ${x[1]}% likely`).join("; ") : t.replace(/\.$/, ""), note: [p.length && t, !t && "No grain-size value at the pin.", "World soil names, 250 m grid. Not a soil classification to IS 1498."].filter(Boolean).join(" ") };
+    return { ...(t ? { tex: { sand: g.sand, silt: g.silt, clay: g.clay, stones: g.cfvo || 0 } } : {}), value: p.length ? p.map((x, i) => `${x[0]}${i ? "" : WRB[x[0]] ? ` (${WRB[x[0]]})` : ""}, ${x[1]}% likely`).join("; ") : t.replace(/\.$/, ""), note: [p.length && t, !t && "No grain-size value at the pin.", "World soil names, 250 m grid. Not a soil classification to IS 1498."].filter(Boolean).join(" ") };
   },
   geology(j) {
     const a = j && j.features && j.features[0] && j.features[0].attributes; if (!a || !(a.index_ || "").trim()) return null;

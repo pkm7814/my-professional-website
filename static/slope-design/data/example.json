@@ -1,4 +1,5 @@
 {
+ "_note": "Worked example. Site data as read on 30 December 2026 and kept fixed, so the example is always the same.",
  "loc": {
   "state": "Himachal Pradesh",
   "district": "Mandi",
@@ -9,6 +10,114 @@
   "lon": 76.932,
   "elev": "800",
   "esrc": "USER"
+ },
+ "site": {
+  "record": "mandi",
+  "page": "pp. 3, 5, 7",
+  "terrain": "hilly",
+  "seismic": {
+   "zone": "V",
+   "basis": "The pin is in Mandi, which the BIS town list places in Zone V.",
+   "confirm": false,
+   "near": [
+    {
+     "name": "Mandi",
+     "zone": "V",
+     "km": 0.23809569275817904
+    },
+    {
+     "name": "Shimla",
+     "zone": "IV",
+     "km": 71.35378999047536
+    },
+    {
+     "name": "Chandigarh",
+     "zone": "IV",
+     "km": 109.78210987041615
+    }
+   ],
+   "value": "Zone V, Z = 0.36",
+   "note": "The pin is in Mandi, which the BIS town list places in Zone V.",
+   "src": "PIB",
+   "status": "record"
+  },
+  "water": {
+   "value": "0.86 to 9.92 m before monsoon, 0.37 to 5.83 m after",
+   "shallow": 0.37,
+   "note": "Balh valley, May and November 2012. Not representative of hill slopes.",
+   "src": "CGWB_mandi",
+   "page": "pp. 3, 5, 7",
+   "status": "record"
+  },
+  "soil": {
+   "value": "Cambisols (young, weakly developed soil), 19% likely; Leptosols, 19% likely; Luvisols, 16% likely",
+   "note": "No grain-size value at the pin. World soil names, 250 m grid. Not a soil classification to IS 1498.",
+   "src": "SOILGRIDS",
+   "link": "https://rest.isric.org/soilgrids/v2.0/classification/query?lon=76.932&lat=31.7087&number_classes=5",
+   "status": "model",
+   "also": {
+    "value": "Mountainous soil in most blocks; sub-mountainous soil in Seraj and Karsog blocks",
+    "note": "",
+    "src": "CGWB_mandi",
+    "page": "pp. 3, 5, 7",
+    "status": "record"
+   }
+  },
+  "geology": {
+   "value": "Dagshai = Lower Dharamshala / Lower Mur…; Sirmur = Dharamshala Group",
+   "note": "Age: Eocene to Miocene. “=” marks names for the same rocks.",
+   "src": "GSI_GEO",
+   "link": "https://livingatlas.esri.in/server1/rest/services/Geology/Geology/MapServer/0/query?geometry=76.932%2C31.7087&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=index_%2Cage%2Csupergroup%2Cgroup_&returnGeometry=false&f=json",
+   "status": "live",
+   "also": {
+    "value": "Shali/Sundernagar, Shimla and Jutogh Groups; Siwalik Group; Dharamsala/Kasauli Formation; Dalhousie/Kullu granite and gneiss; alluvium and terrace deposits",
+    "note": "",
+    "src": "CGWB_mandi",
+    "page": "pp. 3, 5, 7",
+    "status": "record"
+   }
+  },
+  "rain": {
+   "value": 1506.9,
+   "note": "Normal for the district, 1951 to 2000.",
+   "src": "IMD",
+   "status": "record",
+   "also": {
+    "value": 1331.5,
+    "note": "Local range 700 to over 2000 mm",
+    "src": "CGWB_mandi",
+    "page": "pp. 3, 5, 7",
+    "status": "record"
+   }
+  },
+  "cover": {
+   "value": "Built-up land, urban",
+   "note": "At the pin, 2015-16.",
+   "src": "BHUVAN",
+   "link": "https://bhuvan-vec2.nrsc.gov.in/bhuvan/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=lulc%3AHP_LULC50K_1516&QUERY_LAYERS=lulc%3AHP_LULC50K_1516&SRS=EPSG%3A4326&BBOX=76.93100%2C31.70770%2C76.93300%2C31.70970&WIDTH=101&HEIGHT=101&X=50&Y=50&INFO_FORMAT=text%2Fplain",
+   "status": "live",
+   "also": {
+    "value": "Forest 1,75,200 ha; cropped 1,59,200 ha (2008-09)",
+    "note": "",
+    "src": "CGWB_mandi",
+    "page": "pp. 3, 5, 7",
+    "status": "record"
+   }
+  },
+  "physio": {
+   "value": "Piedmont alluvial plain",
+   "note": "",
+   "src": "GSI_GM",
+   "link": "https://livingatlas.esri.in/server1/rest/services/Geology/Geomorphology/MapServer/0/query?geometry=76.932%2C31.7087&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=description_final&returnGeometry=false&f=json",
+   "status": "live",
+   "also": {
+    "value": "Mountain ranges, hills and valleys, 550 to 3960 m",
+    "note": "",
+    "src": "CGWB_mandi",
+    "page": "pp. 3, 5, 7",
+    "status": "record"
+   }
+  }
  },
  "v": {
   "H": "12",
