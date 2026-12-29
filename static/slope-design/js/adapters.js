@@ -54,14 +54,13 @@ window.Adapters = (function () {
   const S = C.services, LULC = { "Andaman and Nicobar Islands": "AN", "Andhra Pradesh": "AP", "Arunachal Pradesh": "AR", "Assam": "AS", "Bihar": "BR", "Chandigarh": "CH", "Chhattisgarh": "CG", "Delhi": "DL", "Goa": "GA", "Gujarat": "GJ", "Haryana": "HR", "Himachal Pradesh": "HP", "Jammu and Kashmir": "JK", "Jharkhand": "JH", "Karnataka": "KA", "Kerala": "KL", "Lakshadweep": "LD", "Madhya Pradesh": "MP", "Maharashtra": "MH", "Manipur": "MN", "Meghalaya": "ML", "Mizoram": "MZ", "Nagaland": "NL", "Odisha": "OD", "Puducherry": "PY", "Punjab": "PB", "Rajasthan": "RJ", "Sikkim": "SK", "Tamil Nadu": "TN", "Telangana": "TS", "Tripura": "TR", "Uttar Pradesh": "UP", "Uttarakhand": "UK", "West Bengal": "WB" };
   const quiet = u => getJSON(u).catch(() => null), hit = (x, src, link, status) => x && { ...x, src, link, status: status || "live" };
   const esri = (url, f, lat, lon) => `${url}/query?` + new URLSearchParams({ geometry: `${lon},${lat}`, geometryType: "esriGeometryPoint", inSR: 4326, spatialRel: "esriSpatialRelIntersects", outFields: f, returnGeometry: false, f: "json" });
-  const viewer = (id, lat, lon) => `https://www.arcgis.com/apps/mapviewer/index.html?layers=${id}&center=${lon},${lat}&level=11`;
   const at = {
     async soil(lat, lon) {
       const a = `${S.soil}/classification/query?lon=${lon}&lat=${lat}&number_classes=5`, b = `${S.soil}/properties/query?lon=${lon}&lat=${lat}&property=sand&property=silt&property=clay&property=cfvo&depth=60-100cm&value=mean`;
       return hit(Logic.read.soil(...await Promise.all([quiet(a), quiet(b)])), "SOILGRIDS", a, "model");
     },
-    async geology(lat, lon) { return hit(Logic.read.geology(await quiet(esri(S.geology, "index_,age,supergroup,group_", lat, lon))), "GSI_GEO", viewer("51e82cc8f0d54848b230e9631ab6ef2e", lat, lon)); },
-    async physio(lat, lon) { return hit(Logic.read.landform(await quiet(esri(S.landform, "description_final", lat, lon))), "GSI_GM", viewer("b1ce81193ada4bd4a12dda6649b3530e", lat, lon)); },
+    async geology(lat, lon) { const u = esri(S.geology, "index_,age,supergroup,group_", lat, lon); return hit(Logic.read.geology(await quiet(u)), "GSI_GEO", u); },
+    async physio(lat, lon) { const u = esri(S.landform, "description_final", lat, lon); return hit(Logic.read.landform(await quiet(u)), "GSI_GM", u); },
     async cover(lat, lon, state) {
       const c = LULC[state], d = .001;
       if (c) { const L = `lulc:${c}_LULC50K_1516`, u = f => `${S.cover}?` + new URLSearchParams({ SERVICE: "WMS", VERSION: "1.1.1", REQUEST: "GetFeatureInfo", LAYERS: L, QUERY_LAYERS: L, SRS: "EPSG:4326", BBOX: [lon - d, lat - d, lon + d, lat + d].map(x => x.toFixed(5)), WIDTH: 101, HEIGHT: 101, X: 50, Y: 50, INFO_FORMAT: f }), r = hit(Logic.read.bhuvan(await quiet(u("application/json"))), "BHUVAN", u("text/plain")); if (r) return r; }

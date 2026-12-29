@@ -142,7 +142,11 @@
   "by": "ISRIC, SoilGrids",
   "tier": "T1",
   "url": "https://soilgrids.org/",
-  "note": "Soil groups and grain sizes predicted worldwide on a 250 m grid. It is a model, not a survey, and gives no strength values. India's own soil maps are kept by ICAR-NBSS&LUP on the BHOOMI geoportal, which has no open service this tool can read. Licence CC BY 4.0."
+  "note": "Soil groups and grain sizes predicted worldwide on a 250 m grid. It is a model, not a survey, and gives no strength values. India's own soil maps are on ICAR-NBSS&LUP's BHOOMI geoportal. Its data is sold on payment, so this tool cannot read it for you; open the map and check your site there. SoilGrids licence: CC BY 4.0.",
+  "more": [
+   "India's official soil maps (BHOOMI)",
+   "https://bhoomigeoportal-nbsslup.in/"
+  ]
  },
  "GSI_GEO": {
   "cite": "Geological Survey of India, Geological map of India, 1:2,000,000",
