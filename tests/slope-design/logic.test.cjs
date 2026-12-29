@@ -127,6 +127,7 @@ assert.equal(g.value,"Dagshai = Lower Dharamshala / Lower Mur…; Sirmur = Dhara
 assert.equal(r.geology(f({index_:"UNDIFF.FLUVIAL / AEOLIAN / COASTA & GLACIAL SEDIMENTS",age:"QUATERNARY",group_:" "})).value,"Undifferentiated Fluvial / Aeolian / Coastal & Glacial Sediments");
 assert.equal(r.geology(f({index_:"CHITRADURGA Gp. (DHARWAR SGp.)",age:"ARCHAEAN",group_:"CHITRADURGA"})).value,"Chitradurga Group (Dharwar Supergroup)");
 assert.equal(r.geology(f({index_:"GARHWAL Gp.(BERINAG = CHAMOLI = NAGNITHANK Fm.)",age:"MESOPROTEROZOIC",group_:"GARHWAL"})).value,"Garhwal Group (Berinag = Chamoli = Nagnithank Formation)");
+g=r.geology(f({index_:"PENINSULAR GNEISSIC COMPLEX-II (GRANITE DOMINATED)",age:"ARCHAEAN- PALAEOPROTEROZOIC",group_:""}));assert.equal(g.value+g.note,"Peninsular Gneissic Complex-II (Granite Dominated)Age: Archaean to Palaeoproterozoic.");
 assert.equal(r.landform(f({description_final:"Piedmont Alluvial Plain"})).value,"Piedmont alluvial plain");
 assert.equal(r.bhuvan({features:[{properties:{DESCR_1:"Builtup",DESCR_2:"Urban"}}]}).value,"Built-up land, urban");
 assert.equal(r.sentinel({histograms:[{counts:[0,2490,16639,0,0,0,0,34825,387,0,0,1355]}]},2024).value,"Built-up land 63%, trees 30%");
