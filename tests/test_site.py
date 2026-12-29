@@ -197,8 +197,9 @@ class BuiltSite(unittest.TestCase):
     def test_slope_tool(self):
         tool = self.out / "slope-design"
         text = (tool / "index.html").read_text(encoding="utf-8")
-        for src in re.findall(r'(?:src|href)="((?:js|lib|css)/[^"]+)"', text):
+        for src in re.findall(r'(?:src|href)="((?:js|lib|css)/[^"?]+)[^"]*"', text):
             self.assertTrue((tool / src).exists(), f"slope tool file {src} missing")
+        self.assertRegex(text, r"js/app\.js\?v=[0-9a-f]{10}")
         self.assertIn("window.REPORT_COLLECTOR", (tool / "js" / "collector.js").read_text())
         self.assertIn("/slope-design/", (self.out / "sitemap.xml").read_text())
 

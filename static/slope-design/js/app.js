@@ -1,6 +1,7 @@
 (async function () {
+const VER = new URL(document.currentScript.src).search; // set at build time, so the worker matches this page
 const html = htm.bind(React.createElement), { useState, useEffect, useRef, useMemo } = React;
-const J = f => fetch("data/" + f).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
+const J = f => fetch("data/" + f, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
 let D;
 try {
   const [sources, sites, seismic, rules, codes, fields, topo] = await Promise.all(["sources.json", "sites.json", "seismic.json", "rules.json", "codes.json", "fields.json", "districts.topo.json"].map(J));
@@ -319,7 +320,7 @@ const fresh = (st, v, d) => { const q = stabInput(v, d); return !!(st.res && !q.
 let wk = null, wid = 0; const wait = {};
 function runJob(m, say) {
   return new Promise((ok, no) => {
-    try { if (!wk) { wk = new Worker("js/stab.js"); wk.onmessage = e => { const j = wait[e.data.id]; if (!j) return; if (e.data.say) return j.say(e.data.say); delete wait[e.data.id]; e.data.err ? j.no(new Error(e.data.err)) : j.ok(e.data.out); }; wk.onerror = () => { const all = Object.values(wait); for (const k in wait) delete wait[k]; wk = { dead: 1 }; all.forEach(j => j.sync()); }; } } catch (e) { wk = { dead: 1 }; }
+    try { if (!wk) { wk = new Worker("js/stab.js" + VER); wk.onmessage = e => { const j = wait[e.data.id]; if (!j) return; if (e.data.say) return j.say(e.data.say); delete wait[e.data.id]; e.data.err ? j.no(new Error(e.data.err)) : j.ok(e.data.out); }; wk.onerror = () => { const all = Object.values(wait); for (const k in wait) delete wait[k]; wk = { dead: 1 }; all.forEach(j => j.sync()); }; } } catch (e) { wk = { dead: 1 }; }
     const sync = () => setTimeout(() => { try { ok(m.job === "study" ? Stab.study(m.o) : m.job === "size" ? Stab.size(m.o, m.need, m.grades, m.RF) : Stab.analyse(m.o)); } catch (e) { no(e); } }, 30);
     if (wk.dead) return sync(); const id = ++wid; wait[id] = { ok, no, say: say || (() => 0), sync }; wk.postMessage({ ...m, id });
   });

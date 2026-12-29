@@ -456,6 +456,14 @@ def write_collector(out_dir: Path) -> str:
     return url
 
 
+def stamp_tool(folder: Path) -> None:
+    """Add ?v=<fingerprint> to the tool's own scripts and styles, so a visitor never mixes old and new files."""
+    files = sorted([*folder.glob("js/*.js"), *folder.glob("css/*.css")])
+    mark = hashlib.sha256(b"".join(f.read_bytes() for f in files)).hexdigest()[:10]
+    page = folder / "index.html"
+    page.write_text(re.sub(r'((?:src|href)="(?:js|css)/[\w.-]+)"', rf'\1?v={mark}"', page.read_text(encoding="utf-8")), encoding="utf-8")
+
+
 def youtube_id(value) -> str:
     v = str(value or "").strip()
     m = re.search(r"(?:youtu\.be/|v=|embed/|shorts/)([\w-]{6,})", v)
@@ -543,6 +551,7 @@ def build(include_drafts=False, strict=False) -> Path:
     shutil.copytree(ROOT / "static", OUT)
     (OUT / ".nojekyll").write_text("")
     write_collector(OUT)
+    stamp_tool(OUT / "slope-design")
 
     pages_written = ["/slope-design/"]  # stand-alone app in static/slope-design/
 
